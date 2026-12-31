@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101712">
 <title>Sales Studio | Khetra Bilasha Products</title>
-<link rel="icon" type="image/x-icon" href="https://khetrabilasha.in/images/logo2.png">
 <style>
 :root{--bg:#0b100d;--panel:#121a15;--panel2:#17221b;--line:#26352b;--text:#edf5ee;--muted:#91a196;--lime:#c8f169;--mint:#72d6a0;--amber:#f3c66b;--red:#f17f7f;--shadow:0 18px 55px #0005}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 85% -10%,#29452b55,transparent 65%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
@@ -16,13 +15,16 @@ button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1440px;m
 .sales{margin-top:16px}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.search{min-width:210px;flex:1;background:#0d140f;border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:10px;outline:none}.search:focus,select:focus{border-color:#809a62}.select{background:#0d140f;border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:10px;outline:none}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:760px}th{text-align:left;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.12em;font-weight:750;padding:13px 17px;background:#111812}td{padding:15px 17px;border-top:1px solid #202c23;vertical-align:middle}tbody tr:hover{background:#18231b}.customer{font-weight:750}.saleid{display:block;color:var(--muted);font:10px ui-monospace,monospace;margin-top:3px}.money{font-variant-numeric:tabular-nums;font-weight:700}.hold{color:var(--amber)}.paid{color:var(--mint)}.badge{display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;font-size:10px;font-weight:800;background:#203629;color:var(--mint)}.badge.pending{background:#3b3020;color:var(--amber)}.details{background:#101811}.details td{padding:14px 20px 17px 45px;color:#b7c6b9;font-size:12px}.payment{display:flex;gap:10px;flex-wrap:wrap;padding:5px 0}.payment b{color:var(--text)}.empty{padding:34px;text-align:center;color:var(--muted)}.foot{display:flex;justify-content:space-between;gap:15px;color:#708176;font-size:11px;margin-top:18px}.product-cell{white-space:pre-line;min-width:210px}.invoice-link{display:inline-block;margin-top:6px;padding:3px 7px;border:1px solid var(--line);border-radius:7px;background:#1a281b;color:var(--lime);font-size:10px}.invoice-link:hover{border-color:var(--lime)}.invoice-modal{position:fixed;inset:0;background:#000c;display:none;place-items:center;padding:20px;z-index:20}.invoice-modal.open{display:grid}.invoice-box{max-width:min(900px,95vw);max-height:90vh;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;position:relative}.invoice-box img{display:block;max-width:100%;max-height:80vh;object-fit:contain}.invoice-close{display:block;margin:0 0 8px auto}.error{display:none;margin:16px 0;padding:13px 15px;border:1px solid #744343;background:#2b1717;color:#ffb2b2;border-radius:12px}.loading{color:var(--muted);padding:28px;text-align:center}
 @media(max-width:900px){.content{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.shell{padding:20px 14px 40px}.top{margin-bottom:27px}.topright .status{display:none}.hero{align-items:start;flex-direction:column}.stats{gap:9px}.stat{padding:14px;min-height:108px}.stat .value{font-size:23px}.panel-head{align-items:start;flex-direction:column}.toolbar{width:100%}.search{min-width:100%}.select{flex:1}.foot{flex-direction:column}}
 
+
+.sale-form-box{width:min(680px,96vw);max-height:90vh;overflow:auto}.sale-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sale-form-grid label{display:grid;gap:5px;color:var(--muted);font-size:11px}.sale-form-grid input,.sale-form-grid textarea{width:100%;background:#0d140f;border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:9px;font:inherit}.sale-form-grid textarea{resize:vertical}.sale-form-grid .wide{grid-column:1/-1}.sale-form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:14px}@media(max-width:560px){.sale-form-grid{grid-template-columns:1fr}.sale-form-grid .wide{grid-column:auto}}
+
 </style>
 </head>
 <body>
 <div class="shell">
 <header class="top">
   <div class="brand"><div class="mark">KB</div><div><strong>KHETRA BILASHA</strong><small>Products · Sales intelligence</small></div></div>
-  <div class="topright"><div class="status"><i class="dot"></i><span id="connection">Connecting to Sheets</span></div><button class="btn" id="refresh">↻ Refresh</button></div>
+  <div class="topright"><button class="btn" id="newSaleBtn" type="button">＋ New sale</button><div class="status"><i class="dot"></i><span id="connection">Connecting to Sheets</span></div><button class="btn" id="refresh">↻ Refresh</button></div>
 </header>
 <section class="hero">
   <div><div class="eyebrow">Business overview / Sales desk</div><h1>Sales, in focus.</h1><p>A live view of customer sales, collections and outstanding balances from your Google Sheets.</p></div>
@@ -50,6 +52,27 @@ button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1440px;m
 <div class="invoice-modal" id="invoiceModal" role="dialog" aria-modal="true" aria-label="Invoice image">
   <div class="invoice-box"><button class="btn invoice-close" id="closeInvoice" type="button">Close ✕</button><img id="invoiceImage" alt="Sales invoice"></div>
 </div>
+
+<div class="invoice-modal" id="saleModal" role="dialog" aria-modal="true" aria-label="New sale">
+ <div class="invoice-box sale-form-box">
+  <button class="btn invoice-close" id="closeSale" type="button">Close ✕</button>
+  <h2 id="saleFormTitle">New sale</h2>
+  <p class="muted">Enter the sale details. The record will be sent to Google Sheets.</p>
+  <div class="sale-form-grid">
+   <label>Sale ID<input id="fSaleID" placeholder="e.g. S0127013"></label>
+   <label>Customer name<input id="fCustomer" placeholder="Customer name"></label>
+   <label>Phone number<input id="fPhone" inputmode="tel" placeholder="Phone number"></label>
+   <label>Total amount (₹)<input id="fAmount" type="number" min="0" step="0.01" placeholder="0"></label>
+   <label class="wide">Product details<textarea id="fProducts" rows="4" placeholder="4ft Nanda- 5x500=2500&#10;4ft Plate- 2x600=1200"></textarea></label>
+   <label>Initial payment (₹)<input id="fPaid" type="number" min="0" step="0.01" value="0"></label>
+   <label>Payment description<input id="fPaymentNote" placeholder="Cash / UPI / Bank"></label>
+   <label class="wide">Invoice image URL<input id="fInvoice" placeholder="Paste Google Drive or GitHub raw image URL"></label>
+  </div>
+  <p class="muted" id="saleFormMessage" style="font-size:12px"></p>
+  <div class="sale-form-actions"><button class="btn" id="cancelSale" type="button">Cancel</button><button class="btn primary" id="saveSale" type="button">Save sale</button></div>
+ </div>
+</div>
+
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbwJs1V6Zrs2TBnQGRMIxwoi_uO6O_OBZgDa8wVDuT8n_fz58ta_gT2Ctw8bUvFMGfSJ/exec";
 let allSales = [];
@@ -142,19 +165,11 @@ function renderRows(){
     ? (showPhoneNumbers ? String(s.phoneNumber) : maskPhone(s.phoneNumber))
     : "No phone number";
   const details=payments.length?payments.map(p=>`<div class="payment"><span>${esc(p.date||"")}</span><b>${money(p.paid)}</b><span>${esc(p.description||"")}</span></div>`).join(""):"<span>No payment entries</span>";
-  return `<tr><td><span class="customer">${esc(s.customer||"Unnamed customer")}</span><span class="saleid">${esc(s.saleID||"")} · ${esc(phone)}</span>${invoiceAction}</td><td class="product-cell">${products}</td><td class="money">${money(s.amount)}</td><td class="money paid">${money(s.totalPaid)}</td><td class="money hold">${money(s.onHold)}</td><td><span class="badge ${isHold?"pending":""}">${isHold?"Balance due":"Settled"}</span></td><td><button class="btn" style="padding:6px 9px;font-size:11px" data-detail="${i}">${payments.length} entries⌄</button></td></tr><tr class="details" id="detail-${i}" hidden><td colspan="7">${details}</td></tr>`;
+  return `<tr><td><span class="customer">${esc(s.customer||"Unnamed customer")}</span><span class="saleid">${esc(s.saleID||"")} · ${esc(phone)}</span>${invoiceAction}<button class="invoice-link" type="button" data-edit="${esc(s.saleID||"")}">Edit sale</button></td><td class="product-cell">${products}</td><td class="money">${money(s.amount)}</td><td class="money paid">${money(s.totalPaid)}</td><td class="money hold">${money(s.onHold)}</td><td><span class="badge ${isHold?"pending":""}">${isHold?"Balance due":"Settled"}</span></td><td><button class="btn" style="padding:6px 9px;font-size:11px" data-detail="${i}">${payments.length} entries⌄</button></td></tr><tr class="details" id="detail-${i}" hidden><td colspan="7">${details}</td></tr>`;
  }).join("");
+ $("salesBody").querySelectorAll("[data-invoice]").forEach(btn=>btn.addEventListener("click",()=>{ $("invoiceImage").src=btn.dataset.invoice; $("invoiceModal").classList.add("open"); }));
+ $("salesBody").querySelectorAll("[data-edit]").forEach(btn=>btn.addEventListener("click",()=>{const sale=allSales.find(x=>String(x.saleID)===btn.dataset.edit);if(sale)openSaleForm(sale);}));
  $("salesBody").querySelectorAll("[data-detail]").forEach(btn=>btn.addEventListener("click",()=>{const el=$("detail-"+btn.dataset.detail);el.hidden=!el.hidden;}));
-
- // Open the invoice image when its button is clicked.
- $("salesBody").querySelectorAll("[data-invoice]").forEach(btn=>btn.addEventListener("click",()=>{
-   const url = btn.dataset.invoice;
-   $("invoiceImage").onerror = () => {
-     $("invoiceImage").alt = "Invoice image could not be loaded. Check that the image URL is public and direct.";
-   };
-   $("invoiceImage").src = url;
-   $("invoiceModal").classList.add("open");
- }));
 }
 async function load(){
  $("error").style.display="none";$("connection").textContent="Refreshing…";
@@ -177,6 +192,48 @@ async function load(){
   $("salesBody").innerHTML='<tr><td colspan="7" class="empty">Sales data could not be loaded.</td></tr>';
  }
 }
+
+let editingSaleId = null;
+function openSaleForm(sale=null){
+ editingSaleId = sale ? String(sale.saleID||"") : null;
+ $("saleFormTitle").textContent = sale ? "Edit sale" : "New sale";
+ $("fSaleID").value = sale?.saleID || "";
+ $("fSaleID").readOnly = Boolean(sale);
+ $("fCustomer").value = sale?.customer || "";
+ $("fPhone").value = sale?.phoneNumber || "";
+ $("fProducts").value = Array.isArray(sale?.products) ? sale.products.join("\n") : (sale?.products||"");
+ $("fAmount").value = sale?.amount ?? "";
+ $("fPaid").value = sale?.totalPaid ?? 0;
+ $("fPaymentNote").value = "";
+ $("fInvoice").value = sale?.invoiceUrl || "";
+ $("saleFormMessage").textContent = sale ? "Editing an existing sale. Existing payment history will be retained." : "Sale ID must be unique. Use your existing SMMYYDD + daily sequence format.";
+ $("saveSale").textContent = sale ? "Update sale" : "Save sale";
+ $("saleModal").classList.add("open");
+}
+$("newSaleBtn").addEventListener("click",()=>openSaleForm());
+$("closeSale").addEventListener("click",()=>{$("saleModal").classList.remove("open");});
+$("cancelSale").addEventListener("click",()=>{$("saleModal").classList.remove("open");});
+$("saveSale").addEventListener("click",async()=>{
+ const saleID=$("fSaleID").value.trim(), customer=$("fCustomer").value.trim(), phoneNumber=$("fPhone").value.trim();
+ const products=$("fProducts").value.trim(), amount=Number($("fAmount").value), totalPaid=Number($("fPaid").value||0), invoiceUrl=$("fInvoice").value.trim();
+ if(!saleID||!customer||!products||!Number.isFinite(amount)||amount<=0||!Number.isFinite(totalPaid)||totalPaid<0||totalPaid>amount){
+  $("saleFormMessage").textContent="Enter Sale ID, customer, product details and valid amounts. Payment cannot exceed total.";return;
+ }
+ if(!editingSaleId && allSales.some(x=>String(x.saleID).toLowerCase()===saleID.toLowerCase())){
+  $("saleFormMessage").textContent="This Sale ID already exists. Choose a unique ID.";return;
+ }
+ const payload={action:editingSaleId?"updateSale":"createSale",saleID,customer,phoneNumber,products,amount,totalPaid,invoiceUrl,paymentDescription:$("fPaymentNote").value.trim()};
+ $("saveSale").disabled=true;$("saleFormMessage").textContent="Sending to Google Sheets…";
+ try{
+  await fetch(API_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
+  $("saleFormMessage").textContent="Request sent. Refreshing from Google Sheets…";
+  setTimeout(async()=>{ $("saleModal").classList.remove("open"); $("saveSale").disabled=false; await load(); },1400);
+ }catch(err){
+  $("saleFormMessage").textContent="Could not send: "+err.message;
+  $("saveSale").disabled=false;
+ }
+});
+
 $("closeInvoice").addEventListener("click",()=>{$("invoiceModal").classList.remove("open");$("invoiceImage").src="";});
 $("invoiceModal").addEventListener("click",e=>{if(e.target===$("invoiceModal")){$("invoiceModal").classList.remove("open");$("invoiceImage").src="";}});
 $("refresh").addEventListener("click",load);$("search").addEventListener("input",renderRows);$("status").addEventListener("change",renderRows);load();
