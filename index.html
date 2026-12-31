@@ -1,595 +1,121 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sales | khetra Bilasha Product</title>
-    <link rel="icon" type="image/x-icon" href="sales.webp">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.js"></script>
-    <style>
-            /* General Styling */
-body {
-    font-family: 'Arial', sans-serif;
-    background-color: #fff;
-    margin: 0;
-    padding: 0;
-    overflow-x: hidden;
-    color: #333;
-}
-
-
-
-/* Full-Width Container */
-.container {
-
-    min-width: 80%;
-    margin: 0 auto;
-    padding: 30px;
-    background-color: #E6E6FA;
-    border-radius: 20px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-    min-height: 90vh; /* Ensure it fills the viewport */
-}
-
-/* Header Styling */
-#current-date {
-    font-size: 1.2rem;
-    color: #666;
-    margin-top: 0.5rem;
-    animation: fadeIn 1.5s ease-in-out;
-}
-
-/* Header Styling */
-header {
-    position: relative;
-    text-align: center;
-    margin-bottom: 2rem;
-    box-shadow: 10px 8px 15px rgba(255, 0, 0, 0.1);
-    border-radius: 15px;
-    padding: 10px;
-    margin: 5px;
-    border: 1px solid #ddd;
-    transition: all 0.3s ease;
-}
-
-header::after {
-    content: '';
-    position: absolute;
-    bottom: -10px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 80px;
-    height: 4px;
-    background-color: #007bff;
-    border-radius: 2px;
-    animation: slideIn 1s ease-in-out;
-}
-
-
-#company-name {
-    font-size: 2rem;
-    font-weight: bold;
-    color: #060883;
-    animation: fadeIn 1s ease-in-out;
-}
-
-/* Current Date Styling */
-#current-date {
-    font-size: 1.2rem;
-    font-weight: bold;
-    color: #007bff;  /* Blue color */
-    background-color: #f0f8ff;  /* Light blue background */
-    padding: 10px 20px;
-    border-radius: 25px;  /* Rounded corners */
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);  /* Soft shadow */
-    display: inline-block;
-    text-align: center;
-    transition: all 0.4s ease;
-    animation: fadeInUp 1s ease-out;
-    
-}
-
-/* Hover Effect */
-#current-date:hover {
-    background-color: #29AB87;  /* Green on hover */
-    color: white;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);  /* Stronger shadow */
-    transform: translateY(-5px);  /* Lift on hover */
-}
-
-/* Logo Styling */
-.logo {
-    
-    display: flex;
-    justify-content: flex-start;  /* Align to the left */
-    align-items: center;
-    height: 100px;
-    width: 100px;
-    border-radius: 50%;  /* Make it round */
-    overflow: hidden;
-    border: 4px solid #007bff;  /* Blue border */
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
-    transition: transform 0.4s ease, box-shadow 0.4s ease;
-    animation: slideInLeft 1s ease-out;  /* Slide-in from the left */
-}
-
-.logo {
-    width: 100px;
-    height: 100px;
-    object-fit: cover;  /* Ensure the logo fills the container */
-    border-radius: 50%;  /* Ensure the logo inside is also round */
-}
-
-/* Hover Effect */
-.logo:hover {
-    transform: scale(1.1);
-    box-shadow: 0 10px 18px rgba(0, 123, 255, 0.3);
-    border-color: #29AB87;
-}
-/* Search Controls */
-.search-controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    justify-content: space-between;
-    margin-bottom: 2rem;
-}
-
-.search-controls input {
-    padding: 0.75rem;
-    border: 1px solid #ddd;
-    border-radius: 25px;
-    background: #fff;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    transition: box-shadow 0.3s ease-in-out, border-color 0.3s ease-in-out;
-}
-
-.search-controls input:focus {
-    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
-    border-color: #6c63ff;
-    outline: none;
-}
-
-/* Table Styling */
-.table-responsive {
-    overflow-x: auto; /* Enable horizontal scrolling */
-    -webkit-overflow-scrolling: touch; /* Smooth scrolling for iOS */
-    border-radius: 15px;
-    background: #B2FFFF;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    padding: 1rem; /* Add padding around the table */
-    max-width: 100%; /* Ensure the container does not exceed the screen width */
-    margin: 0 auto; /* Center the table container */
-    box-sizing: border-box; /* Include padding in the width */
-}
-.table-responsive::after {
-    content: "Swipe left/right to view more";
-    display: block;
-    font-size: 0.9rem;
-    color: #666;
-    text-align: center;
-    margin-top: 0.5rem;
-}
-
-
-.table {
-    font-weight: bolder;
-    table-layout: auto;
-    border-collapse: separate;
-    border-spacing: 0;
-    width: 100%;
-    font-size: 0.95rem;
-}
-
-.table th, .table td {
-    font-weight: bolder;
-    padding: 1rem;
-    text-align: left;
-    vertical-align: middle;
-}
-
-.table th {
-    font-weight: bolder;
-    font-style: italic              ;
-    background-color: #1CAC78;
-    font-weight: bold;
-    color: #ffffff;
-    border-bottom: 2px solid #50C878;
-}
-
-.table td {
-    font-weight: bolder;
-   
-    border-bottom: 1px solid #50C878;
-    color: #000000;
-}
-
-/* Rounded Corners for Table */
-.table th:first-child,
-.table td:first-child {
-    font-weight: bolder;
-    /* margin-top: 10px; */
-    border-top-left-radius: 15px;
-    border-bottom-left-radius: 15px;
-}
-
-.table th:last-child,
-.table td:last-child {
-    border-top-right-radius: 15px;
-    border-bottom-right-radius: 15px;
-}
-
-/* Hover Effects for Rows */
-.table-hover tbody tr {
-    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out, background-color 0.3s ease-in-out;
-}
-
-.table-hover tbody tr:hover {
-    transform: scale(1.02);
-    box-shadow: 0 4px 8px rgba(255, 1, 1, 0.1);
-    background-color: #50C878;
-}
-
-/* Total Amount Styling */
-.text-end {
-    margin-top: 1rem;
-    font-size: 1.2rem;
-    font-weight: bold;
-    color: #444;
-    animation: fadeIn 1.5s ease-in-out;
-}
-/* Button Group Styling */
-.button-group {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-    margin-top: 1rem;
-}
-
-.btn {
-    padding: 0.75rem 1.5rem;
-    border: none;
-    border-radius: 25px;
-    font-size: 1rem;
-    font-weight: bold;
-    cursor: pointer;
-    transition: all 0.3s ease-in-out;
-}
-
-.btn-primary {
-    background-color: #007bff;
-    color: #fff;
-    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.2);
-}
-
-.btn-primary:hover {
-    background-color: #0056b3;
-    box-shadow: 0 6px 12px rgba(0, 123, 255, 0.4);
-    transform: scale(1.05);
-}
-
-.btn-secondary {
-    background-color: #6c757d;
-    color: #fff;
-    box-shadow: 0 4px 8px rgba(108, 117, 125, 0.2);
-}
-
-.btn-secondary:hover {
-    background-color: #5a6268;
-    box-shadow: 0 6px 12px rgba(108, 117, 125, 0.4);
-    transform: scale(1.05);
-}
-/* Animations */
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
-}
-
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-    header {
-        margin-bottom: 1.5rem;
-    }
-
-    #company-name {
-        font-size: 1.5rem;
-    }
-
-    .search-controls {
-        flex-direction: column;
-        gap: 0.75rem;
-    }
-
-    .search-controls input {
-        width: 100%;
-    }
-
-    .table th, .table td {
-        font-size: 0.85rem;
-    }
-
-    .text-end {
-        text-align: center;
-    }
-
-
-
-}
-
-@media print {
-  body {
-    margin: 0;
-    background-color: #E6E6FA; /* Ensure a clean background for printing */
-    color: #000; /* Black text for readability */
-  }
-
-  .container {
-    padding: 10px;
-    box-shadow: none; /* Remove shadow for print */
-    border-radius: 0; /* Remove border radius for clean edges */
-    min-height: auto; /* Let content determine height */
-  }
-
-  .chart-card {
-    flex: 1 1 100%; /* Ensure each graph takes up the full width of the row */
-    height: auto; /* Let height adapt to content */
-    page-break-inside: avoid; /* Avoid breaking a graph between pages */
-    margin-bottom: 20px; /* Ensure 20px gap between graphs vertically */
-    margin-right: 5px; /* Maintain 5px horizontal spacing if needed */
-    margin-left: 0; /* Reset left margin */
-    padding: 10px; /* Adjust padding for print */
-    background-color: #F0F8FF; /* White background for printing */
-    box-shadow: none; /* Remove shadows for better print clarity */
-  }
-
-  .chart-card:last-child {
-    margin-bottom: 0; /* Remove margin after the last graph */
-  }
-}
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101712">
+<title>Sales Studio | Khetra Bilasha Products</title>
+<style>
+:root{--bg:#0b100d;--panel:#121a15;--panel2:#17221b;--line:#26352b;--text:#edf5ee;--muted:#91a196;--lime:#c8f169;--mint:#72d6a0;--amber:#f3c66b;--red:#f17f7f;--shadow:0 18px 55px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 85% -10%,#29452b55,transparent 65%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1440px;margin:auto;padding:30px 34px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:36px}.brand{display:flex;align-items:center;gap:13px}.mark{width:42px;height:42px;border-radius:14px;background:var(--lime);color:#172016;display:grid;place-items:center;font-weight:950;font-size:18px;box-shadow:0 0 30px #c8f16933}.brand strong{display:block;font-size:14px;letter-spacing:.11em}.brand small{color:var(--muted);font-size:11px;letter-spacing:.13em;text-transform:uppercase}.topright{display:flex;align-items:center;gap:10px}.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:#111912}.dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint)}.btn{border:1px solid var(--line);color:var(--text);background:var(--panel2);padding:10px 14px;border-radius:11px;font-weight:650}.btn:hover{border-color:#58715c}.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.eyebrow{color:var(--lime);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.02;letter-spacing:-.055em;margin:9px 0 10px}.hero p{margin:0;color:var(--muted);max-width:600px}.year-pill{border:1px solid #40543e;background:#1a281b;color:var(--lime);padding:9px 13px;border-radius:999px;font-size:12px;font-weight:750;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:25px 0}.stat{background:linear-gradient(145deg,#18231b,#111813);border:1px solid var(--line);border-radius:17px;padding:18px 19px;min-height:122px;box-shadow:var(--shadow)}.stat .label{color:var(--muted);font-size:12px}.stat .value{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.04em;margin-top:12px}.stat .sub{font-size:11px;color:var(--muted);margin-top:3px}.stat.accent{border-color:#52663c;background:linear-gradient(145deg,#26351e,#141d15)}.stat.accent .value{color:var(--lime)}
+.content{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,.75fr);gap:15px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}.panel-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-head h2{font-size:15px;margin:0;letter-spacing:-.01em}.muted{color:var(--muted)}.chart-wrap{padding:20px;height:245px}.chart{height:100%;display:flex;align-items:end;gap:clamp(6px,1.3vw,15px);border-bottom:1px solid var(--line);padding:0 5px}.bar-col{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px;min-width:0}.bar{width:min(34px,75%);min-height:3px;background:linear-gradient(180deg,var(--lime),#6d9c48);border-radius:7px 7px 2px 2px;box-shadow:0 0 20px #c8f16918}.bar-label{font-size:10px;color:var(--muted)}.bar-value{font-size:10px;color:#d7e6d7;white-space:nowrap}
+.sidebody{padding:18px 20px}.progress-row{display:flex;justify-content:space-between;gap:10px;margin:0 0 9px;font-size:12px}.track{height:9px;border-radius:20px;background:#26332a;overflow:hidden;margin-bottom:19px}.fill{height:100%;border-radius:20px;background:var(--mint)}.fill.hold{background:var(--amber)}.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px}.legend span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mint);margin-right:6px}.legend span:last-child:before{background:var(--amber)}
+.sales{margin-top:16px}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.search{min-width:210px;flex:1;background:#0d140f;border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:10px;outline:none}.search:focus,select:focus{border-color:#809a62}.select{background:#0d140f;border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:10px;outline:none}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:760px}th{text-align:left;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.12em;font-weight:750;padding:13px 17px;background:#111812}td{padding:15px 17px;border-top:1px solid #202c23;vertical-align:middle}tbody tr:hover{background:#18231b}.customer{font-weight:750}.saleid{display:block;color:var(--muted);font:10px ui-monospace,monospace;margin-top:3px}.money{font-variant-numeric:tabular-nums;font-weight:700}.hold{color:var(--amber)}.paid{color:var(--mint)}.badge{display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;font-size:10px;font-weight:800;background:#203629;color:var(--mint)}.badge.pending{background:#3b3020;color:var(--amber)}.details{background:#101811}.details td{padding:14px 20px 17px 45px;color:#b7c6b9;font-size:12px}.payment{display:flex;gap:10px;flex-wrap:wrap;padding:5px 0}.payment b{color:var(--text)}.empty{padding:34px;text-align:center;color:var(--muted)}.foot{display:flex;justify-content:space-between;gap:15px;color:#708176;font-size:11px;margin-top:18px}.error{display:none;margin:16px 0;padding:13px 15px;border:1px solid #744343;background:#2b1717;color:#ffb2b2;border-radius:12px}.loading{color:var(--muted);padding:28px;text-align:center}
+@media(max-width:900px){.content{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.shell{padding:20px 14px 40px}.top{margin-bottom:27px}.topright .status{display:none}.hero{align-items:start;flex-direction:column}.stats{gap:9px}.stat{padding:14px;min-height:108px}.stat .value{font-size:23px}.panel-head{align-items:start;flex-direction:column}.toolbar{width:100%}.search{min-width:100%}.select{flex:1}.foot{flex-direction:column}}
+</style>
 </head>
 <body>
-    <div class="container my-5">
+<div class="shell">
+<header class="top">
+  <div class="brand"><div class="mark">KB</div><div><strong>KHETRA BILASHA</strong><small>Products · Sales intelligence</small></div></div>
+  <div class="topright"><div class="status"><i class="dot"></i><span id="connection">Connecting to Sheets</span></div><button class="btn" id="refresh">↻ Refresh</button></div>
+</header>
+<section class="hero">
+  <div><div class="eyebrow">Business overview / Sales desk</div><h1>Sales, in focus.</h1><p>A live view of customer sales, collections and outstanding balances from your Google Sheets.</p></div>
+  <div class="year-pill" id="yearPill">FY 2027</div>
+</section>
+<div class="error" id="error"></div>
+<section class="stats">
+  <article class="stat accent"><div class="label">Total sales value</div><div class="value" id="totalSales">₹0</div><div class="sub" id="saleCount">0 sales recorded</div></article>
+  <article class="stat"><div class="label">Amount collected</div><div class="value paid" id="collected">₹0</div><div class="sub">Total paid by customers</div></article>
+  <article class="stat"><div class="label">Outstanding</div><div class="value hold" id="outstanding">₹0</div><div class="sub">Amount still on hold</div></article>
+  <article class="stat"><div class="label">Collection rate</div><div class="value" id="rate">0%</div><div class="sub">Collected / total sales value</div></article>
+</section>
+<section class="content">
+  <article class="panel"><div class="panel-head"><h2>Sales activity</h2><span class="muted" style="font-size:11px">Monthly sales value</span></div><div class="chart-wrap"><div class="chart" id="chart"><div class="loading">Loading sales activity…</div></div></div></article>
+  <article class="panel"><div class="panel-head"><h2>Collection health</h2><span class="muted" style="font-size:11px">Payment overview</span></div><div class="sidebody"><div class="progress-row"><span>Collected</span><b class="paid" id="collectedPct">0%</b></div><div class="track"><div class="fill" id="paidBar" style="width:0%"></div></div><div class="progress-row"><span>Outstanding</span><b class="hold" id="holdPct">0%</b></div><div class="track"><div class="fill hold" id="holdBar" style="width:0%"></div></div><div class="legend"><span>Paid</span><span>On hold</span></div></div></article>
+</section>
+<section class="panel sales">
+  <div class="panel-head"><div><h2>Sales register</h2><div class="muted" style="font-size:11px;margin-top:3px" id="resultCount">All recorded sales</div></div><div class="toolbar"><input class="search" id="search" placeholder="Search customer, product or Sale ID…"><select class="select" id="status"><option value="all">All payments</option><option value="hold">With balance</option><option value="paid">Fully paid</option></select></div></div>
+  <div class="table-scroll"><table><thead><tr><th>Customer / Sale ID</th><th>Products</th><th>Total amount</th><th>Total paid</th><th>On hold</th><th>Status</th><th>Payments</th></tr></thead><tbody id="salesBody"><tr><td colspan="7" class="loading">Connecting to your sales sheet…</td></tr></tbody></table></div>
+</section>
+<footer class="foot"><span>KHETRA BILASHA PRODUCTS · SALES DESK</span><span id="updated">Waiting for data</span></footer>
+</div>
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbwJs1V6Zrs2TBnQGRMIxwoi_uO6O_OBZgDa8wVDuT8n_fz58ta_gT2Ctw8bUvFMGfSJ/exec";
+let allSales = [];
+const $ = id => document.getElementById(id);
+const money = n => "₹" + (Number(n)||0).toLocaleString("en-IN",{maximumFractionDigits:0});
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function saleDate(id) {
+    const match = String(id || "").match(/^S(\d{2})(\d{2})(\d{2})(\d+)$/);
 
-            <header class="d-flex align-items-center justify-content-start mb-4">
-                <img src="https://khetrabilashaproduct.github.io/sales/logo.png" class="logo me-3" alt="Company Logo">
-                <h1 id="company-name" class="m-0">Khetra Bilasha Products</h1>
-            </header>
-            <div class="text-center mb-4">  <p id="current-date" class="text-muted"></p></div>
-        <div class="mb-3 row">
-            <div class="col-md-4">
-                <input type="text" id="search-input" class="form-control" placeholder="Search by customer or product">
-            </div>
-            <div class="col-md-3">
-                <input type="text" id="start-date" class="form-control" placeholder="Start Date">
-            </div>
-            <div class="col-md-3">
-                <input type="text" id="end-date" class="form-control" placeholder="End Date">
-            </div>
-            <div class="col-md-2">
-                <button id="clear-filters" class="btn btn-secondary w-100">Clear Filters</button>
-                <!-- <button id="another-page" class="btn btn-secondary">Graph</button> -->
-            </div>
-        </div>
-        <div class="form-check">
-            <input class="form-check-input" type="checkbox" id="on-hold-filter">
-            <label class="form-check-label" for="on-hold-filter">
-                Show Only On Hold
-            </label>
-        </div>
-        
-        <div class="table-responsive">
-        <table class="table table-striped">
-            <thead class="table-dark">
-                <tr>
-                    <th>#</th> <!-- Serial Number Column -->
-                    <th>Customer</th>
-                    <th>Products</th>
-                    <th>Total Amount</th>
-                    <th>Payment History</th>
-                    <th>Total Paid</th>
-                    <th>On Hold</th>
-                </tr>
-            </thead>
-            
-            <tbody id="sales-data"></tbody>
-        </table>
-        </div>
-        <div class="total-summary text-end">
-            <p id="total-summary"></p>
-        </div>
-        <div class="button-group mt-3">
-            <button id="another-page" class="btn btn-secondary">Graph</button>
-            <button id="another-page2" class="btn btn-secondary">Import Data</button>
-        </div>
-    </div>
-  
-    <script>
-        const anotherPageButton = document.getElementById('another-page');
-anotherPageButton.addEventListener('click', () => {
-    window.location.href = 'graph.html';
-});
+    if (!match) return null;
 
-const anotherPageButton2 = document.getElementById('another-page2');
-anotherPageButton2.addEventListener('click', () => {
-    window.location.href = 'import.html';
-});
-    </script>
-    <script>
-window.addEventListener('resize', () => {
-    const tableWrapper = document.querySelector('.table-responsive');
-    if (window.innerWidth < 768) {
-        tableWrapper.classList.add('scrollable');
-    } else {
-        tableWrapper.classList.remove('scrollable');
-    }
-});
+    const month = Number(match[1]);
+    const year = 2000 + Number(match[2]);
+    const day = Number(match[3]);
 
+    if (month < 1 || month > 12) return null;
 
+    const date = new Date(year, month - 1, day);
 
-document.getElementById('current-date').innerText = `Date: ${new Date().toLocaleDateString()}`;
-let salesData = [];
+    if (
+        date.getFullYear() !== year ||
+        date.getMonth() !== month - 1 ||
+        date.getDate() !== day
+    ) return null;
 
-// Fetch data and render the table
-const fetchData = async () => {
-    try {
-        const response = await fetch('data/2025.json'); // Adjust path as needed
-        const data = await response.json();
-        salesData = data.sales;
-        renderDefaultData(); // Show today's data on page load
-    } catch (error) {
-        console.error('Error fetching data:', error);
-    }
-};
-
-const salesTable = document.getElementById("sales-data");
-const totalSummaryEl = document.getElementById("total-summary");
-
-// Render payment history in the table
-// Render payment history in the table
-const renderPaymentHistory = (payments) => {
-    return payments
-        .map(
-            (p) =>
-                `<div>${p.date}: ₹${p.paid} 
-                <br><strong>Description:</strong> ${p.description}
-                <span hidden>(Level: ${p.level})</span></div>`
-        )
-        .join("");
-};
-
-// Render data in the table
-const renderData = (data) => {
-    salesTable.innerHTML = "";
-    let totalAmount = 0;
-    let totalPaid = 0;
-    let totalOnHold = 0;
-
-    data.forEach((item, index) => {
-        totalAmount += item.amount;
-        totalPaid += item.totalPaid;
-        totalOnHold += item.onHold;
-
-        const row = `
-            <tr>
-                <td>${index + 1}</td> <!-- Serial Number -->
-                <td>${item.customer}</td>
-                <td>${item.products.join("<br>")}</td>
-                <td>₹${item.amount}</td>
-                <td>${renderPaymentHistory(item.payments || [])}</td>
-                <td>₹${item.totalPaid}</td>
-                <td>₹${item.onHold}</td>
-            </tr>
-        `;
-        salesTable.insertAdjacentHTML("beforeend", row);
-    });
-
-    totalSummaryEl.innerHTML = `
-        Total Amount: ₹${totalAmount.toFixed(2)}<br>
-        Total Paid: ₹${totalPaid.toFixed(2)}<br>
-        Total On Hold: ₹${totalOnHold.toFixed(2)}
-    `;
-};
-
-
-// Render default data for today's date
-const renderDefaultData = () => {
-    const today = new Date().toISOString().split('T')[0];
-    const filteredData = salesData.filter(item =>
-        item.payments.some(payment => new Date(payment.date).toISOString().split('T')[0] === today)
-    );
-    renderData(filteredData);
-};
-
-// Filter and render the data
-const filterData = () => {
-    const searchValue = document.getElementById("search-input").value.toLowerCase();
-    const startDate = document.getElementById("start-date").value;
-    const endDate = document.getElementById("end-date").value;
-    const showOnHold = document.getElementById("on-hold-filter").checked;
-
-    // Reset to default data if no search input and filters are cleared
-    if (!searchValue && !startDate && !endDate && !showOnHold) {
-        renderDefaultData();
-        return;
-    }
-
-    const filteredData = salesData.filter(item => {
-        // Match search input
-        const matchesSearch = !searchValue || item.customer.toLowerCase().includes(searchValue) ||
-            item.products.join(", ").toLowerCase().includes(searchValue);
-
-        // Apply date range only if at least one date is set
-        const withinDateRange = (!startDate && !endDate) || item.payments.some(payment => {
-            const paymentDate = new Date(payment.date);
-            return (!startDate || paymentDate >= new Date(startDate)) &&
-                   (!endDate || paymentDate <= new Date(endDate));
-        });
-
-        // Show on-hold filter condition
-        const matchesOnHold = !showOnHold || item.onHold > 0;
-
-        // Combine filters
-        return matchesSearch && withinDateRange && matchesOnHold;
-    });
-
-    renderData(filteredData);
-};
-
-// Event Listeners for filters
-document.getElementById("search-input").addEventListener("input", () => {
-    filterData();
-    if (!document.getElementById("search-input").value) {
-        renderDefaultData(); // Reset to default data when search input is cleared
-    }
-});
-
-document.getElementById("start-date").addEventListener("change", filterData);
-document.getElementById("end-date").addEventListener("change", filterData);
-
-document.getElementById("on-hold-filter").addEventListener("change", () => {
-    filterData();
-    if (!document.getElementById("on-hold-filter").checked) {
-        renderDefaultData(); // Reset to default data when "On Hold" filter is unchecked
-    }
-});
-
-document.getElementById("clear-filters").addEventListener("click", () => {
-    document.getElementById("search-input").value = "";
-    document.getElementById("start-date").value = "";
-    document.getElementById("end-date").value = "";
-    document.getElementById("on-hold-filter").checked = false;
-    renderDefaultData(); // Reset to default date data
-    
-
-});
-
-// Initialize date pickers and fetch data
-flatpickr("#start-date");
-flatpickr("#end-date");
-
-fetchData();
-
-
-    </script>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+    return date;
+}
+function render(){
+ const total=allSales.reduce((a,s)=>a+(Number(s.amount)||0),0), paid=allSales.reduce((a,s)=>a+(Number(s.totalPaid)||0),0), hold=allSales.reduce((a,s)=>a+(Number(s.onHold)||0),0), pct=total?Math.round(paid/total*100):0;
+ $("totalSales").textContent=money(total);$("collected").textContent=money(paid);$("outstanding").textContent=money(hold);$("rate").textContent=pct+"%";$("saleCount").textContent=allSales.length+" sales recorded";
+ $("collectedPct").textContent=pct+"%";$("holdPct").textContent=(total?Math.round(hold/total*100):0)+"%";$("paidBar").style.width=Math.min(100,pct)+"%";$("holdBar").style.width=Math.min(100,total?hold/total*100:0)+"%";
+ drawChart();renderRows();
+}
+function drawChart(){
+ const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], vals=Array(12).fill(0);
+ allSales.forEach(s=>{const d=saleDate(s.saleID);if(d)vals[d.getMonth()]+=Number(s.amount)||0;});
+ const max=Math.max(...vals,1);
+ $("chart").innerHTML=vals.map((v,i)=>`<div class="bar-col"><div class="bar-value">${v?money(v):""}</div><div class="bar" style="height:${Math.max(v?3:0,v/max*72)}%"></div><div class="bar-label">${months[i]}</div></div>`).join("");
+}
+function renderRows(){
+ const q=$("search").value.toLowerCase(), filter=$("status").value;
+ const rows=allSales.filter(s=>{
+  const hay=[s.customer,s.saleID,...(s.products||[])].join(" ").toLowerCase();
+  return hay.includes(q)&&(filter==="all"||(filter==="hold"&&Number(s.onHold)>0)||(filter==="paid"&&Number(s.onHold)<=0));
+ });
+ $("resultCount").textContent=`Showing ${rows.length} of ${allSales.length} sales`;
+ if(!rows.length){$("salesBody").innerHTML='<tr><td colspan="7" class="empty">No matching sales found.</td></tr>';return;}
+ $("salesBody").innerHTML=rows.map((s,i)=>{
+  const products=(s.products||[]).map(esc).join(", ")||"—", payments=s.payments||[], isHold=Number(s.onHold)>0;
+  const details=payments.length?payments.map(p=>`<div class="payment"><span>${esc(p.date||"")}</span><b>${money(p.paid)}</b><span>${esc(p.description||"")}</span></div>`).join(""):"<span>No payment entries</span>";
+  return `<tr><td><span class="customer">${esc(s.customer||"Unnamed customer")}</span><span class="saleid">${esc(s.saleID||"")}</span></td><td>${products}</td><td class="money">${money(s.amount)}</td><td class="money paid">${money(s.totalPaid)}</td><td class="money hold">${money(s.onHold)}</td><td><span class="badge ${isHold?"pending":""}">${isHold?"Balance due":"Settled"}</span></td><td><button class="btn" style="padding:6px 9px;font-size:11px" data-detail="${i}">${payments.length} entries⌄</button></td></tr><tr class="details" id="detail-${i}" hidden><td colspan="7">${details}</td></tr>`;
+ }).join("");
+ $("salesBody").querySelectorAll("[data-detail]").forEach(btn=>btn.addEventListener("click",()=>{const el=$("detail-"+btn.dataset.detail);el.hidden=!el.hidden;}));
+}
+async function load(){
+ $("error").style.display="none";$("connection").textContent="Refreshing…";
+ try{
+  const response=await fetch(API_URL,{cache:"no-store"});
+  if(!response.ok)throw new Error("API returned HTTP "+response.status);
+  const data=await response.json();
+  if(!Array.isArray(data.sales))throw new Error("The API response does not contain a sales array.");
+  allSales=data.sales;
+  $("yearPill").textContent="FY "+(data.year||2027);
+  $("connection").textContent="Live from Google Sheets";
+  $("updated").textContent="Last refreshed "+new Date().toLocaleString("en-IN");
+  render();
+ }catch(err){
+  $("connection").textContent="Connection issue";
+  $("error").textContent="Could not load sales data: "+err.message+" Check that the Apps Script Web App is deployed with public access for this test.";
+  $("error").style.display="block";
+  $("salesBody").innerHTML='<tr><td colspan="7" class="empty">Sales data could not be loaded.</td></tr>';
+ }
+}
+$("refresh").addEventListener("click",load);$("search").addEventListener("input",renderRows);$("status").addEventListener("change",renderRows);load();
+</script>
+</body></html>
