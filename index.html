@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101712">
 <title>Sales Studio | Khetra Bilasha Products</title>
+<link rel="icon" type="image/x-icon" href="https://khetrabilasha.in/images/logo2.png">
 <style>
 :root{--bg:#0b100d;--panel:#121a15;--panel2:#17221b;--line:#26352b;--text:#edf5ee;--muted:#91a196;--lime:#c8f169;--mint:#72d6a0;--amber:#f3c66b;--red:#f17f7f;--shadow:0 18px 55px #0005}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 85% -10%,#29452b55,transparent 65%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
@@ -12,8 +13,9 @@ button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1440px;m
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:25px 0}.stat{background:linear-gradient(145deg,#18231b,#111813);border:1px solid var(--line);border-radius:17px;padding:18px 19px;min-height:122px;box-shadow:var(--shadow)}.stat .label{color:var(--muted);font-size:12px}.stat .value{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.04em;margin-top:12px}.stat .sub{font-size:11px;color:var(--muted);margin-top:3px}.stat.accent{border-color:#52663c;background:linear-gradient(145deg,#26351e,#141d15)}.stat.accent .value{color:var(--lime)}
 .content{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,.75fr);gap:15px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}.panel-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-head h2{font-size:15px;margin:0;letter-spacing:-.01em}.muted{color:var(--muted)}.chart-wrap{padding:20px;height:245px}.chart{height:100%;display:flex;align-items:end;gap:clamp(6px,1.3vw,15px);border-bottom:1px solid var(--line);padding:0 5px}.bar-col{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px;min-width:0}.bar{width:min(34px,75%);min-height:3px;background:linear-gradient(180deg,var(--lime),#6d9c48);border-radius:7px 7px 2px 2px;box-shadow:0 0 20px #c8f16918}.bar-label{font-size:10px;color:var(--muted)}.bar-value{font-size:10px;color:#d7e6d7;white-space:nowrap}
 .sidebody{padding:18px 20px}.progress-row{display:flex;justify-content:space-between;gap:10px;margin:0 0 9px;font-size:12px}.track{height:9px;border-radius:20px;background:#26332a;overflow:hidden;margin-bottom:19px}.fill{height:100%;border-radius:20px;background:var(--mint)}.fill.hold{background:var(--amber)}.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px}.legend span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mint);margin-right:6px}.legend span:last-child:before{background:var(--amber)}
-.sales{margin-top:16px}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.search{min-width:210px;flex:1;background:#0d140f;border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:10px;outline:none}.search:focus,select:focus{border-color:#809a62}.select{background:#0d140f;border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:10px;outline:none}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:760px}th{text-align:left;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.12em;font-weight:750;padding:13px 17px;background:#111812}td{padding:15px 17px;border-top:1px solid #202c23;vertical-align:middle}tbody tr:hover{background:#18231b}.customer{font-weight:750}.saleid{display:block;color:var(--muted);font:10px ui-monospace,monospace;margin-top:3px}.money{font-variant-numeric:tabular-nums;font-weight:700}.hold{color:var(--amber)}.paid{color:var(--mint)}.badge{display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;font-size:10px;font-weight:800;background:#203629;color:var(--mint)}.badge.pending{background:#3b3020;color:var(--amber)}.details{background:#101811}.details td{padding:14px 20px 17px 45px;color:#b7c6b9;font-size:12px}.payment{display:flex;gap:10px;flex-wrap:wrap;padding:5px 0}.payment b{color:var(--text)}.empty{padding:34px;text-align:center;color:var(--muted)}.foot{display:flex;justify-content:space-between;gap:15px;color:#708176;font-size:11px;margin-top:18px}.error{display:none;margin:16px 0;padding:13px 15px;border:1px solid #744343;background:#2b1717;color:#ffb2b2;border-radius:12px}.loading{color:var(--muted);padding:28px;text-align:center}
+.sales{margin-top:16px}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.search{min-width:210px;flex:1;background:#0d140f;border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:10px;outline:none}.search:focus,select:focus{border-color:#809a62}.select{background:#0d140f;border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:10px;outline:none}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:760px}th{text-align:left;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.12em;font-weight:750;padding:13px 17px;background:#111812}td{padding:15px 17px;border-top:1px solid #202c23;vertical-align:middle}tbody tr:hover{background:#18231b}.customer{font-weight:750}.saleid{display:block;color:var(--muted);font:10px ui-monospace,monospace;margin-top:3px}.money{font-variant-numeric:tabular-nums;font-weight:700}.hold{color:var(--amber)}.paid{color:var(--mint)}.badge{display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;font-size:10px;font-weight:800;background:#203629;color:var(--mint)}.badge.pending{background:#3b3020;color:var(--amber)}.details{background:#101811}.details td{padding:14px 20px 17px 45px;color:#b7c6b9;font-size:12px}.payment{display:flex;gap:10px;flex-wrap:wrap;padding:5px 0}.payment b{color:var(--text)}.empty{padding:34px;text-align:center;color:var(--muted)}.foot{display:flex;justify-content:space-between;gap:15px;color:#708176;font-size:11px;margin-top:18px}.product-cell{white-space:pre-line;min-width:210px}.invoice-link{display:inline-block;margin-top:6px;padding:3px 7px;border:1px solid var(--line);border-radius:7px;background:#1a281b;color:var(--lime);font-size:10px}.invoice-link:hover{border-color:var(--lime)}.invoice-modal{position:fixed;inset:0;background:#000c;display:none;place-items:center;padding:20px;z-index:20}.invoice-modal.open{display:grid}.invoice-box{max-width:min(900px,95vw);max-height:90vh;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;position:relative}.invoice-box img{display:block;max-width:100%;max-height:80vh;object-fit:contain}.invoice-close{display:block;margin:0 0 8px auto}.error{display:none;margin:16px 0;padding:13px 15px;border:1px solid #744343;background:#2b1717;color:#ffb2b2;border-radius:12px}.loading{color:var(--muted);padding:28px;text-align:center}
 @media(max-width:900px){.content{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.shell{padding:20px 14px 40px}.top{margin-bottom:27px}.topright .status{display:none}.hero{align-items:start;flex-direction:column}.stats{gap:9px}.stat{padding:14px;min-height:108px}.stat .value{font-size:23px}.panel-head{align-items:start;flex-direction:column}.toolbar{width:100%}.search{min-width:100%}.select{flex:1}.foot{flex-direction:column}}
+
 </style>
 </head>
 <body>
@@ -24,14 +26,16 @@ button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1440px;m
 </header>
 <section class="hero">
   <div><div class="eyebrow">Business overview / Sales desk</div><h1>Sales, in focus.</h1><p>A live view of customer sales, collections and outstanding balances from your Google Sheets.</p></div>
-  <div class="year-pill" id="yearPill">FY 2027</div>
+  <button class="year-pill" id="yearPill" type="button">
+    FY 2027
+</button>
 </section>
 <div class="error" id="error"></div>
 <section class="stats">
   <article class="stat accent"><div class="label">Total sales value</div><div class="value" id="totalSales">₹0</div><div class="sub" id="saleCount">0 sales recorded</div></article>
   <article class="stat"><div class="label">Amount collected</div><div class="value paid" id="collected">₹0</div><div class="sub">Total paid by customers</div></article>
   <article class="stat"><div class="label">Outstanding</div><div class="value hold" id="outstanding">₹0</div><div class="sub">Amount still on hold</div></article>
-  <article class="stat"><div class="label">Collection rate</div><div class="value" id="rate">0%</div><div class="sub">Collected / total sales value</div></article>
+  <article class="stat"><div class="label">Today's sales</div><div class="value" id="todaySales">₹0</div><div class="sub" id="todayCount">0 sales today</div></article>
 </section>
 <section class="content">
   <article class="panel"><div class="panel-head"><h2>Sales activity</h2><span class="muted" style="font-size:11px">Monthly sales value</span></div><div class="chart-wrap"><div class="chart" id="chart"><div class="loading">Loading sales activity…</div></div></div></article>
@@ -43,12 +47,49 @@ button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1440px;m
 </section>
 <footer class="foot"><span>KHETRA BILASHA PRODUCTS · SALES DESK</span><span id="updated">Waiting for data</span></footer>
 </div>
+<div class="invoice-modal" id="invoiceModal" role="dialog" aria-modal="true" aria-label="Invoice image">
+  <div class="invoice-box"><button class="btn invoice-close" id="closeInvoice" type="button">Close ✕</button><img id="invoiceImage" alt="Sales invoice"></div>
+</div>
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbwJs1V6Zrs2TBnQGRMIxwoi_uO6O_OBZgDa8wVDuT8n_fz58ta_gT2Ctw8bUvFMGfSJ/exec";
 let allSales = [];
+let showPhoneNumbers = false;
 const $ = id => document.getElementById(id);
 const money = n => "₹" + (Number(n)||0).toLocaleString("en-IN",{maximumFractionDigits:0});
+function maskPhone(phone) {
+    const value = String(phone || "");
+
+    const digits = value.replace(/\D/g, "");
+    if (digits.length <= 4) return "****";
+    return digits.slice(0, 4) + "****" + digits.slice(-2);
+}
+
+$("yearPill").addEventListener("click", () => {
+    showPhoneNumbers = !showPhoneNumbers;
+
+    $("yearPill").textContent =
+        showPhoneNumbers
+            ? "FY 2027"
+            : "FY 2027";
+
+    renderRows();
+});
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function productLines(value){
+  if (Array.isArray(value)) return value.map(v=>String(v??"").trim()).filter(Boolean).join("\n");
+  return String(value??"").replace(/\\n/g,"\n").trim();
+}
+function invoiceUrlFor(s){
+  const realUrl = s.invoiceUrl || s.invoiceURL || s.invoice || s.invoiceLink || "";
+  // Temporary preview until a real Google Drive invoice URL is added in column H.
+  return realUrl || "https://placehold.co/900x1200/f4f1e8/222222.png?text=DEMO+INVOICE";
+}
+function isTodaySale(s){
+  const d=saleDate(s.saleID);
+  if(!d) return false;
+  const now=new Date();
+  return d.getFullYear()===now.getFullYear() && d.getMonth()===now.getMonth() && d.getDate()===now.getDate();
+}
 function saleDate(id) {
     const match = String(id || "").match(/^S(\d{2})(\d{2})(\d{2})(\d+)$/);
 
@@ -72,7 +113,9 @@ function saleDate(id) {
 }
 function render(){
  const total=allSales.reduce((a,s)=>a+(Number(s.amount)||0),0), paid=allSales.reduce((a,s)=>a+(Number(s.totalPaid)||0),0), hold=allSales.reduce((a,s)=>a+(Number(s.onHold)||0),0), pct=total?Math.round(paid/total*100):0;
- $("totalSales").textContent=money(total);$("collected").textContent=money(paid);$("outstanding").textContent=money(hold);$("rate").textContent=pct+"%";$("saleCount").textContent=allSales.length+" sales recorded";
+ const today=allSales.filter(isTodaySale), todayTotal=today.reduce((a,s)=>a+(Number(s.amount)||0),0);
+ $("totalSales").textContent=money(total);$("collected").textContent=money(paid);$("outstanding").textContent=money(hold);$("saleCount").textContent=allSales.length+" sales recorded";
+ $("todaySales").textContent=money(todayTotal);$("todayCount").textContent=today.length+" sales today";
  $("collectedPct").textContent=pct+"%";$("holdPct").textContent=(total?Math.round(hold/total*100):0)+"%";$("paidBar").style.width=Math.min(100,pct)+"%";$("holdBar").style.width=Math.min(100,total?hold/total*100:0)+"%";
  drawChart();renderRows();
 }
@@ -85,17 +128,33 @@ function drawChart(){
 function renderRows(){
  const q=$("search").value.toLowerCase(), filter=$("status").value;
  const rows=allSales.filter(s=>{
-  const hay=[s.customer,s.saleID,...(s.products||[])].join(" ").toLowerCase();
+  const hay=[s.customer,s.saleID,s.phoneNumber,...(s.products||[])].join(" ").toLowerCase();
   return hay.includes(q)&&(filter==="all"||(filter==="hold"&&Number(s.onHold)>0)||(filter==="paid"&&Number(s.onHold)<=0));
  });
  $("resultCount").textContent=`Showing ${rows.length} of ${allSales.length} sales`;
  if(!rows.length){$("salesBody").innerHTML='<tr><td colspan="7" class="empty">No matching sales found.</td></tr>';return;}
  $("salesBody").innerHTML=rows.map((s,i)=>{
-  const products=(s.products||[]).map(esc).join(", ")||"—", payments=s.payments||[], isHold=Number(s.onHold)>0;
+  const products=esc(productLines(s.products))||"—", payments=s.payments||[], isHold=Number(s.onHold)>0;
+  const invoiceUrl=invoiceUrlFor(s);
+  const hasRealInvoice = Boolean(s.invoiceUrl || s.invoiceURL || s.invoice || s.invoiceLink);
+  const invoiceAction=invoiceUrl ? `<button class="invoice-link" type="button" data-invoice="${esc(invoiceUrl)}">${hasRealInvoice ? "View invoice" : "Demo invoice"}</button>` : "";
+  const phone = s.phoneNumber
+    ? (showPhoneNumbers ? String(s.phoneNumber) : maskPhone(s.phoneNumber))
+    : "No phone number";
   const details=payments.length?payments.map(p=>`<div class="payment"><span>${esc(p.date||"")}</span><b>${money(p.paid)}</b><span>${esc(p.description||"")}</span></div>`).join(""):"<span>No payment entries</span>";
-  return `<tr><td><span class="customer">${esc(s.customer||"Unnamed customer")}</span><span class="saleid">${esc(s.saleID||"")}</span></td><td>${products}</td><td class="money">${money(s.amount)}</td><td class="money paid">${money(s.totalPaid)}</td><td class="money hold">${money(s.onHold)}</td><td><span class="badge ${isHold?"pending":""}">${isHold?"Balance due":"Settled"}</span></td><td><button class="btn" style="padding:6px 9px;font-size:11px" data-detail="${i}">${payments.length} entries⌄</button></td></tr><tr class="details" id="detail-${i}" hidden><td colspan="7">${details}</td></tr>`;
+  return `<tr><td><span class="customer">${esc(s.customer||"Unnamed customer")}</span><span class="saleid">${esc(s.saleID||"")} · ${esc(phone)}</span>${invoiceAction}</td><td class="product-cell">${products}</td><td class="money">${money(s.amount)}</td><td class="money paid">${money(s.totalPaid)}</td><td class="money hold">${money(s.onHold)}</td><td><span class="badge ${isHold?"pending":""}">${isHold?"Balance due":"Settled"}</span></td><td><button class="btn" style="padding:6px 9px;font-size:11px" data-detail="${i}">${payments.length} entries⌄</button></td></tr><tr class="details" id="detail-${i}" hidden><td colspan="7">${details}</td></tr>`;
  }).join("");
  $("salesBody").querySelectorAll("[data-detail]").forEach(btn=>btn.addEventListener("click",()=>{const el=$("detail-"+btn.dataset.detail);el.hidden=!el.hidden;}));
+
+ // Open the invoice image when its button is clicked.
+ $("salesBody").querySelectorAll("[data-invoice]").forEach(btn=>btn.addEventListener("click",()=>{
+   const url = btn.dataset.invoice;
+   $("invoiceImage").onerror = () => {
+     $("invoiceImage").alt = "Invoice image could not be loaded. Check that the image URL is public and direct.";
+   };
+   $("invoiceImage").src = url;
+   $("invoiceModal").classList.add("open");
+ }));
 }
 async function load(){
  $("error").style.display="none";$("connection").textContent="Refreshing…";
@@ -105,7 +164,9 @@ async function load(){
   const data=await response.json();
   if(!Array.isArray(data.sales))throw new Error("The API response does not contain a sales array.");
   allSales=data.sales;
-  $("yearPill").textContent="FY "+(data.year||2027);
+  $("yearPill").textContent = showPhoneNumbers
+    ? `FY ${data.year||2027}`
+    : `FY ${data.year||2027}`;
   $("connection").textContent="Live from Google Sheets";
   $("updated").textContent="Last refreshed "+new Date().toLocaleString("en-IN");
   render();
@@ -116,6 +177,8 @@ async function load(){
   $("salesBody").innerHTML='<tr><td colspan="7" class="empty">Sales data could not be loaded.</td></tr>';
  }
 }
+$("closeInvoice").addEventListener("click",()=>{$("invoiceModal").classList.remove("open");$("invoiceImage").src="";});
+$("invoiceModal").addEventListener("click",e=>{if(e.target===$("invoiceModal")){$("invoiceModal").classList.remove("open");$("invoiceImage").src="";}});
 $("refresh").addEventListener("click",load);$("search").addEventListener("input",renderRows);$("status").addEventListener("change",renderRows);load();
 </script>
 </body></html>
