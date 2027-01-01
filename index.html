@@ -44,6 +44,37 @@ button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1440px;m
 @keyframes authRise{from{opacity:0;transform:translateY(9px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:480px){.auth-card{padding:27px 22px}}
 
+
+.stat .value.small{font-size:clamp(19px,2.5vw,26px)}
+.toolbar .date-filter{background:#0d140f;border:1px solid var(--line);color:var(--text);padding:10px 11px;border-radius:10px;min-width:145px}
+.stat .sub strong{color:var(--text)}
+
+
+.range-controls{display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin-top:13px}
+.range-controls label{display:grid;gap:4px;color:var(--muted);font-size:10px}
+.range-controls .date-filter{min-width:130px;padding:7px 8px;font-size:11px}
+.range-clear{border:1px solid var(--line);background:#1a281b;color:var(--text);padding:7px 10px;border-radius:9px;font-size:11px}
+@media(max-width:560px){.stat[style*="grid-column"]{grid-column:span 2!important}.range-controls{align-items:stretch}.range-controls label{flex:1;min-width:120px}}
+
+
+/* Sales comparison + upgraded date controls */
+.compare-panel{margin-top:16px;background:radial-gradient(700px 220px at 100% 0%,#b7e96d12,transparent 65%),linear-gradient(145deg,#151f18,#101711);border:1px solid #314333;border-radius:20px;overflow:hidden}
+.sales-activity-panel .compare-body{padding:24px 20px;min-height:190px}.activity-foot{display:flex;justify-content:space-between;padding:11px 20px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}.compare-body{padding:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.7fr);gap:26px;align-items:center}
+.compare-bars{display:grid;gap:18px}.compare-line{display:grid;grid-template-columns:100px 1fr auto;gap:12px;align-items:center}.compare-name{font-size:12px;color:#c3d0c4}.compare-track{height:16px;background:#253229;border-radius:20px;overflow:hidden;position:relative}.compare-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#719e46,#d2fa7c);min-width:0;transition:width .5s ease}.compare-fill.previous{background:linear-gradient(90deg,#426b59,#7ac9a0)}.compare-amount{font-size:12px;font-weight:800;min-width:82px;text-align:right;font-variant-numeric:tabular-nums}
+.compare-insight{border:1px solid #344737;background:#0d150f;border-radius:16px;padding:17px}.compare-kicker{color:var(--muted);font-size:10px;letter-spacing:.14em;text-transform:uppercase}.compare-change{font-size:clamp(27px,4vw,40px);font-weight:850;letter-spacing:-.06em;margin:4px 0}.compare-change.up{color:var(--lime)}.compare-change.down{color:var(--amber)}.compare-note{font-size:11px;color:var(--muted)}
+.range-controls{padding:10px;background:linear-gradient(135deg,#101810,#1b291b);border:1px solid #354a35;border-radius:13px;box-shadow:inset 0 1px #ffffff08}
+.range-controls label{font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.range-controls .date-filter{min-width:0;width:100%;padding:9px 9px;background:#0a110c;border:1px solid #344638;border-radius:9px;color:#eaf4e9;color-scheme:dark;font-size:11px;accent-color:var(--lime)}
+.range-clear{height:34px;background:#26351f;border-color:#526a3d;color:var(--lime);font-weight:750}
+@media(max-width:700px){.activity-foot{padding:10px 14px}.compare-body{grid-template-columns:1fr;gap:18px}.compare-line{grid-template-columns:75px 1fr auto;gap:8px}.compare-amount{min-width:65px;font-size:11px}}
+
+.activity-controls{display:flex;gap:7px;flex-wrap:wrap}.activity-controls .select{padding:8px 10px;font-size:11px}
+.activity-compare{padding:15px 20px 17px;border-top:1px solid var(--line);background:linear-gradient(120deg,#101811,#172218)}
+.activity-compare-title{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:13px}.activity-compare-title span{font-size:9px;letter-spacing:.15em;color:var(--lime);font-weight:850}.activity-compare-title small{font-size:10px;color:var(--muted)}
+.activity-compare-grid{display:grid;grid-template-columns:1fr 1fr minmax(115px,.7fr);gap:16px;align-items:center}
+.activity-compare-item{display:grid;grid-template-columns:1fr auto;gap:7px 10px;align-items:center}.activity-compare-item span{font-size:10px;color:var(--muted)}.activity-compare-item strong{font-size:12px;font-variant-numeric:tabular-nums}.activity-mini-track{grid-column:1/-1;height:7px;border-radius:20px;background:#29372b;overflow:hidden}.activity-mini-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#739d45,#d2fa7c);border-radius:20px;transition:width .45s}.activity-mini-track i.previous{background:linear-gradient(90deg,#426b59,#7ac9a0)}
+.activity-growth{border-left:1px solid #344637;padding-left:15px;display:grid;gap:3px}.activity-growth small{font-size:9px;color:var(--muted);letter-spacing:.12em}.activity-growth strong{font-size:25px;letter-spacing:-.05em;color:var(--lime)}.activity-growth strong.down{color:var(--amber)}.activity-growth span{font-size:9px;color:var(--muted)}
+@media(max-width:700px){.activity-controls{width:100%}.activity-controls .select{flex:1;min-width:0}.activity-compare-grid{grid-template-columns:1fr 1fr}.activity-growth{grid-column:1/-1;border-left:0;border-top:1px solid #344637;padding:10px 0 0}.activity-compare-title{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
@@ -62,16 +93,38 @@ button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1440px;m
 <section class="stats">
   <article class="stat accent"><div class="label">Total sales value</div><div class="value" id="totalSales">₹0</div><div class="sub" id="saleCount">0 sales recorded</div></article>
   <article class="stat"><div class="label">Amount collected</div><div class="value paid" id="collected">₹0</div><div class="sub">Total paid by customers</div></article>
-  <article class="stat"><div class="label">Outstanding</div><div class="value hold" id="outstanding">₹0</div><div class="sub">Amount still on hold</div></article>
+  <article class="stat"><div class="label">Outstanding</div><div class="value hold" id="outstanding">₹0</div><div class="sub" id="rangeOutstandingMeta">Amount still on hold · all dates</div>
+    <div class="range-controls">
+      <label>From <input class="date-filter" id="dateFrom" type="date" aria-label="Outstanding sale date from"></label>
+      <label>To <input class="date-filter" id="dateTo" type="date" aria-label="Outstanding sale date to"></label>
+      <button class="range-clear" id="clearDateRange" type="button">Clear</button>
+    </div>
+  </article>
   <article class="stat"><div class="label">Today's sales</div><div class="value" id="todaySales">₹0</div><div class="sub" id="todayCount">0 sales today</div></article>
 </section>
 <section class="content">
-  <article class="panel"><div class="panel-head"><h2>Sales activity</h2><span class="muted" style="font-size:11px">Monthly sales value</span></div><div class="chart-wrap"><div class="chart" id="chart"><div class="loading">Loading sales activity…</div></div></div></article>
+  <article class="panel sales-activity-panel">
+   <div class="panel-head">
+    <div><h2>Sales activity</h2><div class="muted" style="font-size:11px;margin-top:3px">Explore yearly trends and monthly performance</div></div>
+    <div class="activity-controls"><select id="activityYear" class="select" aria-label="Sales activity year"></select><select id="activityMode" class="select" aria-label="Sales activity view"><option value="yearly">Yearly</option><option value="monthly">Monthly</option></select><select id="activityMonth" class="select" aria-label="Sales activity month"></select></div>
+   </div>
+   <div class="chart-wrap"><div class="chart" id="chart"><div class="loading">Loading sales activity…</div></div></div>
+   <div class="activity-compare">
+    <div class="activity-compare-title"><span>PERFORMANCE COMPARISON</span><small id="activityCompareCaption">Selected period vs previous period</small></div>
+    <div class="activity-compare-grid">
+     <div class="activity-compare-item"><span id="activityCurrentLabel">Current period</span><strong id="activityCurrentValue">₹0</strong><div class="activity-mini-track"><i id="activityCurrentBar"></i></div></div>
+     <div class="activity-compare-item"><span id="activityPreviousLabel">Previous period</span><strong id="activityPreviousValue">₹0</strong><div class="activity-mini-track"><i class="previous" id="activityPreviousBar"></i></div></div>
+     <div class="activity-growth"><small>CHANGE</small><strong id="activityChange">0%</strong><span id="activityChangeNote">Compared with previous period</span></div>
+    </div>
+   </div>
+   <div class="activity-foot"><span id="activityChartCaption">Monthly sales value</span><span>Based on sale dates</span></div>
+  </article>
   <article class="panel"><div class="panel-head"><h2>Collection health</h2><span class="muted" style="font-size:11px">Payment overview</span></div><div class="sidebody"><div class="progress-row"><span>Collected</span><b class="paid" id="collectedPct">0%</b></div><div class="track"><div class="fill" id="paidBar" style="width:0%"></div></div><div class="progress-row"><span>Outstanding</span><b class="hold" id="holdPct">0%</b></div><div class="track"><div class="fill hold" id="holdBar" style="width:0%"></div></div><div class="legend"><span>Paid</span><span>On hold</span></div></div></article>
 </section>
+
 <section class="panel sales">
   <div class="panel-head"><div><h2>Sales register</h2><div class="muted" style="font-size:11px;margin-top:3px" id="resultCount">All recorded sales</div></div><div class="toolbar"><input class="search" id="search" placeholder="Search customer, product or Sale ID…"><select class="select" id="status"><option value="all">All payments</option><option value="hold">With balance</option><option value="paid">Fully paid</option></select></div></div>
-  <div class="table-scroll"><table><thead><tr><th>Customer / Sale ID</th><th>Products</th><th>Total amount</th><th>Total paid</th><th>On hold</th><th>Status</th><th>Payments</th></tr></thead><tbody id="salesBody"><tr><td colspan="7" class="loading">Connecting to your sales sheet…</td></tr></tbody></table></div>
+  <div class="table-scroll"><table><thead><tr><th>Customer / Sale ID</th><th>Sale date</th><th>Products</th><th>Total amount</th><th>Total paid</th><th>On hold</th><th>Status</th><th>Payments</th></tr></thead><tbody id="salesBody"><tr><td colspan="8" class="loading">Connecting to your sales sheet…</td></tr></tbody></table></div>
 </section>
 <footer class="foot"><span>KHETRA BILASHA PRODUCTS · SALES DESK</span><span id="updated">Waiting for data</span></footer>
 </div>
@@ -159,54 +212,116 @@ function invoiceUrlFor(s){
   return realUrl || "https://placehold.co/900x1200/f4f1e8/222222.png?text=DEMO+INVOICE";
 }
 function isTodaySale(s){
-  const d=saleDate(s.saleID);
+  const d=saleDate(s);
   if(!d) return false;
   const now=new Date();
   return d.getFullYear()===now.getFullYear() && d.getMonth()===now.getMonth() && d.getDate()===now.getDate();
 }
-function saleDate(id) {
-    const match = String(id || "").match(/^S(\d{2})(\d{2})(\d{2})(\d+)$/);
+function saleDate(value) {
+    if (value && typeof value === "object") {
+        const raw = String(value.saleDate || "").trim();
+        if (raw) {
+            const parsed = new Date(raw + (raw.length === 10 ? "T00:00:00" : ""));
+            if (!Number.isNaN(parsed.getTime())) return parsed;
+        }
+        value = value.saleID;
+    }
 
+    const match = String(value || "").match(/^S(\\d{2})(\\d{2})(\\d{2})(\\d+)$/);
     if (!match) return null;
 
     const month = Number(match[1]);
     const year = 2000 + Number(match[2]);
     const day = Number(match[3]);
-
     if (month < 1 || month > 12) return null;
 
     const date = new Date(year, month - 1, day);
-
-    if (
-        date.getFullYear() !== year ||
-        date.getMonth() !== month - 1 ||
-        date.getDate() !== day
-    ) return null;
-
+    if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return null;
     return date;
+}
+function formatSaleDate(date){
+ if(!date) return "Date unavailable";
+ return date.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});
+}
+function daysSince(date, reference=new Date()){
+ if(!date) return null;
+ const start=new Date(date.getFullYear(),date.getMonth(),date.getDate());
+ const end=new Date(reference.getFullYear(),reference.getMonth(),reference.getDate());
+ return Math.max(0,Math.floor((end-start)/86400000));
+}
+function customerKey(s){
+ return String(s.phoneNumber||s.customer||s.saleID||"").trim().toLowerCase();
+}
+function updateOutstandingRange(){
+ const from=$("dateFrom").value, to=$("dateTo").value;
+ const selected=allSales.filter(s=>{
+  if((Number(s.onHold)||0)<=0) return false;
+  const d=saleDate(s);
+  if(!d) return false;
+  const iso=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  return (!from||iso>=from)&&(!to||iso<=to);
+ });
+ const total=selected.reduce((sum,s)=>sum+(Number(s.onHold)||0),0);
+ const customers=new Set(selected.map(customerKey)).size;
+ $("outstanding").textContent=money(total);
+ $("rangeOutstandingMeta").textContent=from||to
+  ? `${customers} customers · ${selected.length} unpaid sales in selected date range`
+  : `${customers} customers · ${selected.length} unpaid sales · all dates`;
 }
 function render(){
  const total=allSales.reduce((a,s)=>a+(Number(s.amount)||0),0), paid=allSales.reduce((a,s)=>a+(Number(s.totalPaid)||0),0), hold=allSales.reduce((a,s)=>a+(Number(s.onHold)||0),0), pct=total?Math.round(paid/total*100):0;
  const today=allSales.filter(isTodaySale), todayTotal=today.reduce((a,s)=>a+(Number(s.amount)||0),0);
  $("totalSales").textContent=money(total);$("collected").textContent=money(paid);$("outstanding").textContent=money(hold);$("saleCount").textContent=allSales.length+" sales recorded";
  $("todaySales").textContent=money(todayTotal);$("todayCount").textContent=today.length+" sales today";
+ updateOutstandingRange();
  $("collectedPct").textContent=pct+"%";$("holdPct").textContent=(total?Math.round(hold/total*100):0)+"%";$("paidBar").style.width=Math.min(100,pct)+"%";$("holdBar").style.width=Math.min(100,total?hold/total*100:0)+"%";
- drawChart();renderRows();
+ drawActivity();renderRows();
 }
-function drawChart(){
- const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], vals=Array(12).fill(0);
- allSales.forEach(s=>{const d=saleDate(s.saleID);if(d)vals[d.getMonth()]+=Number(s.amount)||0;});
- const max=Math.max(...vals,1);
- $("chart").innerHTML=vals.map((v,i)=>`<div class="bar-col"><div class="bar-value">${v?money(v):""}</div><div class="bar" style="height:${Math.max(v?3:0,v/max*72)}%"></div><div class="bar-label">${months[i]}</div></div>`).join("");
+function drawActivity(){
+ const yearEl=$("activityYear"),monthEl=$("activityMonth"),modeEl=$("activityMode");
+ const validDates=allSales.map(saleDate).filter(Boolean);
+ const years=[...new Set([...validDates.map(d=>d.getFullYear()),new Date().getFullYear()])].sort((a,b)=>b-a);
+ const oldYear=Number(yearEl.value), oldMonth=Number(monthEl.value);
+ yearEl.innerHTML=years.map(y=>`<option value="${y}">${y}</option>`).join("");
+ yearEl.value=years.includes(oldYear)?String(oldYear):String(years[0]||new Date().getFullYear());
+ monthEl.innerHTML=Array.from({length:12},(_,i)=>`<option value="${i}">${new Date(2027,i,1).toLocaleDateString("en-IN",{month:"long"})}</option>`).join("");
+ monthEl.value=Number.isInteger(oldMonth)?String(oldMonth):String(new Date().getMonth());
+ const year=Number(yearEl.value),month=Number(monthEl.value),mode=modeEl.value;
+ const sum=(start,end)=>allSales.reduce((t,s)=>{const d=saleDate(s);return d&&d>=start&&d<end?t+(Number(s.amount)||0):t;},0);
+ let labels=[],values=[],current=0,previous=0,currentLabel="",previousLabel="",caption="";
+ if(mode==="yearly"){
+  labels=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  values=labels.map((_,i)=>sum(new Date(year,i,1),new Date(year,i+1,1)));
+  current=sum(new Date(year,0,1),new Date(year+1,0,1));previous=sum(new Date(year-1,0,1),new Date(year,0,1));
+  currentLabel=String(year);previousLabel=String(year-1);caption=`${year} vs ${year-1}`;$("activityChartCaption").textContent=`Monthly sales breakdown · ${year}`;
+ }else{
+  const days=new Date(year,month+1,0).getDate();
+  labels=Array.from({length:days},(_,i)=>String(i+1));values=labels.map((_,i)=>sum(new Date(year,month,i+1),new Date(year,month,i+2)));
+  current=sum(new Date(year,month,1),new Date(year,month+1,1));previous=sum(new Date(year,month-1,1),new Date(year,month,1));
+  currentLabel=new Date(year,month,1).toLocaleDateString("en-IN",{month:"short",year:"numeric"});previousLabel=new Date(year,month-1,1).toLocaleDateString("en-IN",{month:"short",year:"numeric"});caption=`${currentLabel} vs ${previousLabel}`;$("activityChartCaption").textContent=`Daily sales breakdown · ${currentLabel}`;
+ }
+ const max=Math.max(...values,1);
+ $("chart").innerHTML=values.map((v,i)=>`<div class="bar-col"><div class="bar-value">${v?money(v):""}</div><div class="bar" style="height:${Math.max(v?3:0,v/max*72)}%"></div><div class="bar-label">${labels[i]}</div></div>`).join("");
+ const scale=Math.max(current,previous,1),change=previous?((current-previous)/previous)*100:(current?100:0);
+ $("activityCurrentLabel").textContent=currentLabel;$("activityPreviousLabel").textContent=previousLabel;
+ $("activityCurrentValue").textContent=money(current);$("activityPreviousValue").textContent=money(previous);
+ $("activityCurrentBar").style.width=(current/scale*100)+"%";$("activityPreviousBar").style.width=(previous/scale*100)+"%";
+ $("activityChange").textContent=(change>0?"+":"")+Math.round(change)+"%";$("activityChange").className=change<0?"down":"";
+ $("activityChangeNote").textContent=previous===0?(current?"No sales in previous period":"No sales in either period"):`${change>=0?"Up":"Down"} ${money(Math.abs(current-previous))}`;
+ $("activityCompareCaption").textContent=caption;
 }
 function renderRows(){
  const q=$("search").value.toLowerCase(), filter=$("status").value;
+ const from=$("dateFrom").value, to=$("dateTo").value;
  const rows=allSales.filter(s=>{
   const hay=[s.customer,s.saleID,s.phoneNumber,...(s.products||[])].join(" ").toLowerCase();
-  return hay.includes(q)&&(filter==="all"||(filter==="hold"&&Number(s.onHold)>0)||(filter==="paid"&&Number(s.onHold)<=0));
+  const d=saleDate(s);
+  const iso=d?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`:"";
+  const dateMatch=(!from||(iso&&iso>=from))&&(!to||(iso&&iso<=to));
+  return hay.includes(q)&&dateMatch&&(filter==="all"||(filter==="hold"&&Number(s.onHold)>0)||(filter==="paid"&&Number(s.onHold)<=0));
  });
  $("resultCount").textContent=`Showing ${rows.length} of ${allSales.length} sales`;
- if(!rows.length){$("salesBody").innerHTML='<tr><td colspan="7" class="empty">No matching sales found.</td></tr>';return;}
+ if(!rows.length){$("salesBody").innerHTML='<tr><td colspan="8" class="empty">No matching sales found.</td></tr>';return;}
  $("salesBody").innerHTML=rows.map((s,i)=>{
   const products=esc(productLines(s.products))||"—", payments=s.payments||[], isHold=Number(s.onHold)>0;
   const invoiceUrl=invoiceUrlFor(s);
@@ -216,7 +331,8 @@ function renderRows(){
     ? (showPhoneNumbers ? String(s.phoneNumber) : maskPhone(s.phoneNumber))
     : "No phone number";
   const details=payments.length?payments.map(p=>`<div class="payment"><span>${esc(p.date||"")}</span><b>${money(p.paid)}</b><span>${esc(p.description||"")}</span></div>`).join(""):"<span>No payment entries</span>";
-  return `<tr><td><span class="customer">${esc(s.customer||"Unnamed customer")}</span><span class="saleid">${esc(s.saleID||"")} · ${esc(phone)}</span>${invoiceAction}<button class="invoice-link" type="button" data-edit="${esc(s.saleID||"")}">Edit sale</button></td><td class="product-cell">${products}</td><td class="money">${money(s.amount)}</td><td class="money paid">${money(s.totalPaid)}</td><td class="money hold">${money(s.onHold)}</td><td><span class="badge ${isHold?"pending":""}">${isHold?"Balance due":"Settled"}</span></td><td><button class="btn" style="padding:6px 9px;font-size:11px" data-detail="${i}">${payments.length} entries⌄</button></td></tr><tr class="details" id="detail-${i}" hidden><td colspan="7">${details}</td></tr>`;
+  const dateLabel=formatSaleDate(saleDate(s));
+  return `<tr><td><span class="customer">${esc(s.customer||"Unnamed customer")}</span><span class="saleid">${esc(s.saleID||"")} · ${esc(phone)}</span>${invoiceAction}<button class="invoice-link" type="button" data-edit="${esc(s.saleID||"")}">Edit sale</button></td><td>${esc(dateLabel)}</td><td class="product-cell">${products}</td><td class="money">${money(s.amount)}</td><td class="money paid">${money(s.totalPaid)}</td><td class="money hold">${money(s.onHold)}</td><td><span class="badge ${isHold?"pending":""}">${isHold?"Balance due":"Settled"}</span></td><td><button class="btn" style="padding:6px 9px;font-size:11px" data-detail="${i}">${payments.length} entries⌄</button></td></tr><tr class="details" id="detail-${i}" hidden><td colspan="8">${details}</td></tr>`;
  }).join("");
  $("salesBody").querySelectorAll("[data-invoice]").forEach(btn=>btn.addEventListener("click",()=>{ $("invoiceImage").src=btn.dataset.invoice; $("invoiceModal").classList.add("open"); }));
  $("salesBody").querySelectorAll("[data-edit]").forEach(btn=>btn.addEventListener("click",async()=>{
@@ -345,6 +461,7 @@ $("saveSale").addEventListener("click",async()=>{
 
 $("closeInvoice").addEventListener("click",()=>{$("invoiceModal").classList.remove("open");$("invoiceImage").src="";});
 $("invoiceModal").addEventListener("click",e=>{if(e.target===$("invoiceModal")){$("invoiceModal").classList.remove("open");$("invoiceImage").src="";}});
-$("refresh").addEventListener("click",load);$("search").addEventListener("input",renderRows);$("status").addEventListener("change",renderRows);load();
+$("refresh").addEventListener("click",load);$("search").addEventListener("input",renderRows);$("status").addEventListener("change",renderRows);$("dateFrom").addEventListener("change",()=>{updateOutstandingRange();renderRows();});$("dateTo").addEventListener("change",()=>{updateOutstandingRange();renderRows();});$("clearDateRange").addEventListener("click",()=>{$("dateFrom").value="";$("dateTo").value="";updateOutstandingRange();renderRows();});load();
+["activityYear","activityMode","activityMonth"].forEach(id=>$(id).addEventListener("change",drawActivity));
 </script>
 </body></html>
