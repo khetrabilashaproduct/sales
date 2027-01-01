@@ -18,6 +18,32 @@ button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1440px;m
 
 .sale-form-box{width:min(680px,96vw);max-height:90vh;overflow:auto}.sale-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sale-form-grid label{display:grid;gap:5px;color:var(--muted);font-size:11px}.sale-form-grid input,.sale-form-grid textarea{width:100%;background:#0d140f;border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:9px;font:inherit}.sale-form-grid textarea{resize:vertical}.sale-form-grid .wide{grid-column:1/-1}.sale-form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:14px}@media(max-width:560px){.sale-form-grid{grid-template-columns:1fr}.sale-form-grid .wide{grid-column:auto}}
 
+
+/* Branded password access dialog */
+.auth-modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:20px;background:rgba(3,8,5,.78);backdrop-filter:blur(10px)}
+.auth-modal.open{display:grid;animation:authFade .18s ease-out}
+.auth-card{position:relative;width:min(410px,100%);padding:30px;border:1px solid #3b513d;border-radius:22px;background:radial-gradient(380px 180px at 50% -10%,#344c2c66,transparent 75%),#111a13;box-shadow:0 28px 90px #0009,0 0 45px #c8f1690b;animation:authRise .22s ease-out}
+.auth-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:10px;border:1px solid #2a3a2e;background:#17231a;color:#a8b8aa;font-size:18px}
+.auth-emblem{width:58px;height:58px;margin:2px auto 18px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,#d7ff82,#9cce4c);color:#172016;box-shadow:0 8px 30px #c8f16925}
+.auth-emblem svg{width:27px;height:27px}
+.auth-kicker{text-align:center;color:var(--lime);font-size:10px;font-weight:850;letter-spacing:.2em;text-transform:uppercase}
+.auth-card h2{text-align:center;font-size:25px;letter-spacing:-.045em;margin:7px 0 6px}
+.auth-copy{text-align:center;color:var(--muted);font-size:12px;margin:0 auto 23px;max-width:290px}
+.auth-label{display:block;color:#c8d5c9;font-size:11px;font-weight:750;margin:0 0 8px}
+.auth-input-wrap{display:flex;align-items:center;gap:8px;border:1px solid #354839;background:#0b120d;border-radius:12px;padding:0 11px;transition:border-color .18s,box-shadow .18s}
+.auth-input-wrap:focus-within{border-color:var(--lime);box-shadow:0 0 0 3px #c8f16918}
+.auth-input-wrap input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:var(--text);padding:14px 2px;font-size:16px;letter-spacing:.12em}
+.auth-input-wrap input::placeholder{color:#637267;letter-spacing:0;font-size:13px}
+.auth-eye{border:0;background:transparent;color:#9aab9d;padding:7px;font-size:11px;font-weight:750}
+.auth-error{display:none;color:#ffaaaa;background:#351d1d;border:1px solid #714040;border-radius:9px;padding:9px 11px;font-size:11px;margin-top:10px}
+.auth-error.show{display:block}
+.auth-submit{width:100%;margin-top:17px;border:0;border-radius:12px;padding:13px 15px;background:var(--lime);color:#172016;font-weight:900;letter-spacing:.01em;box-shadow:0 8px 24px #c8f16920}
+.auth-submit:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.auth-foot{text-align:center;color:#718174;font-size:10px;margin:17px 0 0}
+@keyframes authFade{from{opacity:0}to{opacity:1}}
+@keyframes authRise{from{opacity:0;transform:translateY(9px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:480px){.auth-card{padding:27px 22px}}
+
 </style>
 </head>
 <body>
@@ -72,6 +98,29 @@ button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1440px;m
   </div>
   <p class="muted" id="saleFormMessage" style="font-size:12px"></p>
   <div class="sale-form-actions"><button class="btn" id="cancelSale" type="button">Cancel</button><button class="btn primary" id="saveSale" type="button">Save sale</button></div>
+ </div>
+</div>
+
+
+<div class="auth-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+ <div class="auth-card">
+  <button class="auth-close" id="authClose" type="button" aria-label="Close password dialog">×</button>
+  <div class="auth-emblem" aria-hidden="true">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/><path d="M12 14v3"/></svg>
+  </div>
+  <div class="auth-kicker">Khetra Bilasha · Secure access</div>
+  <h2 id="authTitle">Authorisation required</h2>
+  <p class="auth-copy" id="authDescription">Enter the sales desk password to continue with this action.</p>
+  <form id="authForm">
+   <label class="auth-label" for="authPassword">SALES DESK PASSWORD</label>
+   <div class="auth-input-wrap">
+    <input id="authPassword" type="password" placeholder="Enter password" autocomplete="current-password" required>
+    <button class="auth-eye" id="authToggle" type="button">SHOW</button>
+   </div>
+   <div class="auth-error" id="authError" role="alert">Incorrect password. Please try again.</div>
+   <button class="auth-submit" type="submit">Unlock access <span aria-hidden="true">→</span></button>
+  </form>
+  <p class="auth-foot">Protected sales operations · KHETRA BILASHA PRODUCTS</p>
  </div>
 </div>
 
@@ -170,7 +219,11 @@ function renderRows(){
   return `<tr><td><span class="customer">${esc(s.customer||"Unnamed customer")}</span><span class="saleid">${esc(s.saleID||"")} · ${esc(phone)}</span>${invoiceAction}<button class="invoice-link" type="button" data-edit="${esc(s.saleID||"")}">Edit sale</button></td><td class="product-cell">${products}</td><td class="money">${money(s.amount)}</td><td class="money paid">${money(s.totalPaid)}</td><td class="money hold">${money(s.onHold)}</td><td><span class="badge ${isHold?"pending":""}">${isHold?"Balance due":"Settled"}</span></td><td><button class="btn" style="padding:6px 9px;font-size:11px" data-detail="${i}">${payments.length} entries⌄</button></td></tr><tr class="details" id="detail-${i}" hidden><td colspan="7">${details}</td></tr>`;
  }).join("");
  $("salesBody").querySelectorAll("[data-invoice]").forEach(btn=>btn.addEventListener("click",()=>{ $("invoiceImage").src=btn.dataset.invoice; $("invoiceModal").classList.add("open"); }));
- $("salesBody").querySelectorAll("[data-edit]").forEach(btn=>btn.addEventListener("click",()=>{const sale=allSales.find(x=>String(x.saleID)===btn.dataset.edit);if(sale)openSaleForm(sale);}));
+ $("salesBody").querySelectorAll("[data-edit]").forEach(btn=>btn.addEventListener("click",async()=>{
+  if(!await requestSaleAccess("Edit sale")) return;
+  const sale=allSales.find(x=>String(x.saleID)===btn.dataset.edit);
+  if(sale)openSaleForm(sale);
+ }));
  $("salesBody").querySelectorAll("[data-detail]").forEach(btn=>btn.addEventListener("click",()=>{const el=$("detail-"+btn.dataset.detail);el.hidden=!el.hidden;}));
 }
 async function load(){
@@ -204,6 +257,46 @@ function updateNetPreview(){
 $("fAmount").addEventListener("input",updateNetPreview);
 $("fDiscount").addEventListener("input",updateNetPreview);
 
+// Branded password gate for creating and editing sales.
+function requestSaleAccess(action="Continue"){
+ return new Promise(resolve=>{
+  const modal=$("authModal"), input=$("authPassword"), error=$("authError");
+  $("authDescription").textContent=`Enter the sales desk password to ${action.toLowerCase()}.`;
+  input.value=""; input.type="password"; $("authToggle").textContent="SHOW";
+  error.classList.remove("show");
+  modal.classList.add("open");
+  setTimeout(()=>input.focus(),60);
+  let settled=false;
+  const finish=(allowed)=>{
+   if(settled)return;
+   settled=true; modal.classList.remove("open");
+   $("authForm").removeEventListener("submit",submit);
+   $("authClose").removeEventListener("click",cancel);
+   modal.removeEventListener("click",outside);
+   document.removeEventListener("keydown",keys);
+   resolve(allowed);
+  };
+  const submit=e=>{
+   e.preventDefault();
+   if(input.value==="8596@Kbp#"){finish(true);return;}
+   error.classList.add("show");
+   input.value=""; input.focus();
+  };
+  const cancel=()=>finish(false);
+  const outside=e=>{if(e.target===modal)finish(false);};
+  const keys=e=>{if(e.key==="Escape")finish(false);};
+  $("authForm").addEventListener("submit",submit);
+  $("authClose").addEventListener("click",cancel);
+  modal.addEventListener("click",outside);
+  document.addEventListener("keydown",keys);
+ });
+}
+$("authToggle").addEventListener("click",()=>{
+ const input=$("authPassword"), visible=input.type==="password";
+ input.type=visible?"text":"password";
+ $("authToggle").textContent=visible?"HIDE":"SHOW";
+});
+
 let editingSaleId = null;
 function openSaleForm(sale=null){
  editingSaleId = sale ? String(sale.saleID||"") : null;
@@ -223,7 +316,10 @@ function openSaleForm(sale=null){
  $("saveSale").textContent = sale ? "Update sale" : "Save sale";
  $("saleModal").classList.add("open");
 }
-$("newSaleBtn").addEventListener("click",()=>openSaleForm());
+$("newSaleBtn").addEventListener("click",async()=>{
+ if(!await requestSaleAccess("New sale")) return;
+ openSaleForm();
+});
 $("closeSale").addEventListener("click",()=>{$("saleModal").classList.remove("open");});
 $("cancelSale").addEventListener("click",()=>{$("saleModal").classList.remove("open");});
 $("saveSale").addEventListener("click",async()=>{
