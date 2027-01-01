@@ -1,513 +1,482 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Import Data | Khetra Bilasha Products</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: #f4f4f9;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b100d">
+<title>Factory Expenses | Khetra Bilasha</title>
 
-    .container {
-      max-width: 1200px;
-      margin: 20px auto;
-      padding: 20px;
-    }
+<div class="auth-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+ <div class="auth-card">
+  <div style="text-align:center;color:var(--lime);font-size:10px;font-weight:850;letter-spacing:.2em">KHETRA BILASHA · SECURE ACCESS</div>
+  <h2 id="authTitle">Authorisation required</h2>
+  <p id="authDescription">Enter the factory accounts password to continue.</p>
+  <form id="authForm">
+   <label for="authPassword">FACTORY ACCOUNTS PASSWORD</label>
+   <input id="authPassword" type="password" placeholder="Enter password" autocomplete="current-password" required>
+   <div class="auth-error" id="authError" role="alert">Incorrect password. Please try again.</div>
+   <button class="btn primary" type="submit">Unlock access →</button>
+   <button class="btn" id="authCancel" type="button">Cancel</button>
+  </form>
+ </div>
+</div>
 
-    .company-tile {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px;
-      margin: 10px 0;
-      background-color: #fff;
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .company-tile:hover {
-      transform: scale(1.02);
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    }
-
-    .details {
-      display: none;
-      margin-top: 20px;
-      background-color: #fff;
-      padding: 20px;
-      border-radius: 8px;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    }
-
-    .transaction {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 15px;
-    }
-
-    .transaction img {
-      max-width: 100px;
-      border-radius: 5px;
-      cursor: pointer;
-      transition: transform 0.2s ease;
-    }
-
-    .transaction img:hover {
-      transform: scale(1.1);
-    }
-
-    .animated {
-      animation: fadeIn 0.5s ease;
-    }
-
-    .transaction {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 10px;
-  border-bottom: 1px solid #ddd;
-  margin-bottom: 10px;
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{
+ --bg:#090e0b;--panel:#111a14;--panel2:#152119;--panel3:#1a2a20;--line:#293a2e;
+ --text:#edf5ee;--muted:#91a196;--lime:#c8f169;--mint:#72d6a0;--amber:#f3c66b;
+ --red:#f08c83;--blue:#8aa8e8;--purple:#c28fe5;--shadow:0 18px 55px #0005;
 }
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 520px at 85% -12%,#29452b55,transparent 65%),radial-gradient(650px 420px at -15% 45%,#1d392533,transparent 70%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.wrap{width:min(1500px,100%);margin:auto;padding:25px 30px 50px}
+.top,.hero,.head,.toolbar,.stat-foot,.person-top,.modal-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.top{margin-bottom:32px}.brand{display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:var(--lime);color:#172016;font-weight:950;box-shadow:0 5px 22px #c8f16922}.brand b{letter-spacing:.11em;font-size:12px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.15em;text-transform:uppercase}
+.actions,.tools,.tabs,.chips{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:10px;font-weight:650;transition:.18s}
+.btn:hover{border-color:#64804f;transform:translateY(-1px);background:var(--panel3)}
+.btn.primary{background:var(--lime);color:#172016;border-color:var(--lime)}.btn.primary:hover{background:#d6ff83}
+.btn.small{padding:7px 10px;font-size:11px}.btn.ghost{background:transparent}
+.hero{align-items:end;margin-bottom:22px}.eyebrow{color:var(--lime);font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:850}.hero h1{font-size:clamp(34px,5vw,54px);line-height:1;letter-spacing:-.06em;margin:9px 0 10px}.hero p{margin:0;color:var(--muted)}.connection{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:7px 11px;color:var(--muted);font-size:10px;white-space:nowrap}.dot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px currentColor}.dot.live{background:var(--mint)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:22px 0}
+.stat,.panel{background:linear-gradient(145deg,#17221b,#101711);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px #0002}
+.stat{padding:17px 18px;min-height:118px;position:relative;overflow:hidden}.stat:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;right:-35px;top:-45px;background:#c8f1690b}
+.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:27px;letter-spacing:-.04em;margin:8px 0 2px;font-weight:780}.green{color:var(--mint)}.yellow{color:var(--amber)}.red{color:var(--red)}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}.panel{overflow:hidden;min-width:0}.head{padding:15px 18px;border-bottom:1px solid var(--line)}.head h2{font-size:13px;margin:0;font-weight:750}.head small{color:var(--muted);font-size:10px}.chart{height:270px;padding:16px 18px 12px}.chart canvas{width:100%!important;height:100%!important}
+.chart-tools{display:flex;align-items:center;gap:7px}.select,.search,input,select,textarea{background:#0c130e;border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:9px;outline:none}.select:focus,input:focus,select:focus,textarea:focus{border-color:#8cae58;box-shadow:0 0 0 3px #c8f16914}
+.segment{display:flex;gap:3px;background:#0d150f;padding:3px;border:1px solid var(--line);border-radius:9px}.segment button{border:0;background:transparent;color:var(--muted);padding:6px 9px;border-radius:6px;font-size:10px}.segment button.active{background:#2a3b2d;color:var(--lime)}
+.ledger-panel{grid-column:1/-1}.ledger-layout{display:grid;grid-template-columns:300px 1fr;min-height:340px}.party-side{padding:13px;border-right:1px solid var(--line);background:#0e1610}.party-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:11px}.party-tabs button{border:1px solid var(--line);background:#121c15;color:var(--muted);padding:7px 9px;border-radius:8px;font-size:10px}.party-tabs button.active{background:#2a3b2d;color:var(--lime);border-color:#526b3c}.party-search{width:100%;margin-bottom:10px}.party-list{display:grid;gap:6px;max-height:290px;overflow:auto}.party-item{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;width:100%;padding:10px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--text)}.party-item:hover,.party-item.active{background:#19271d;border-color:#304634}.party-item b{display:block;font-size:12px}.party-item small{display:block;color:var(--muted);font-size:10px}.party-due{font-size:11px;color:var(--amber);white-space:nowrap;font-weight:750}
+.ledger-main{padding:18px;min-width:0}.empty-state{display:grid;place-items:center;text-align:center;min-height:260px;color:var(--muted)}.empty-icon{width:46px;height:46px;border:1px solid var(--line);border-radius:14px;display:grid;place-items:center;color:var(--lime);font-size:20px;margin-bottom:10px;background:#1b2a20}
+.person-top{align-items:flex-start;margin-bottom:14px}.person-top h3{margin:0 0 3px;font-size:19px;letter-spacing:-.03em}.person-top p{margin:0;color:var(--muted);font-size:11px}.balance-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:13px 0 18px}.mini-stat{background:#0d150f;border:1px solid var(--line);border-radius:11px;padding:11px}.mini-stat small{display:block;color:var(--muted);font-size:10px}.mini-stat b{display:block;font-size:17px;margin-top:5px}.ledger-table-wrap,.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:780px}th{text-align:left;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.12em;padding:12px 13px;background:#111912;white-space:nowrap}td{padding:12px 13px;border-top:1px solid #202d23;font-size:12px;vertical-align:middle}tbody tr:hover{background:#17231a}.tablepanel{margin-top:14px}.table-head{align-items:flex-start}.table-head .tools{justify-content:flex-end}.search{min-width:210px}.pill{display:inline-flex;padding:4px 8px;border-radius:99px;background:#203629;color:var(--mint);font-size:10px;font-weight:700;white-space:nowrap}.pill.due{background:#3b3020;color:var(--amber)}.pill.over{background:#3c2524;color:var(--red)}.invoice-link{border:1px solid #405c38;background:#1a2a1d;color:var(--lime);border-radius:8px;padding:6px 9px;font-size:10px;font-weight:700}.invoice-link:hover{background:#263b29}.payment-toggle{border:1px solid var(--line);background:#17231a;color:var(--text);border-radius:8px;padding:6px 9px;font-size:10px}.payment-detail{background:#0d150f}.payment-line{display:flex;gap:14px;align-items:center;padding:7px 12px;color:var(--muted);font-size:11px}.payment-line b{color:var(--mint)}.foot{display:flex;justify-content:space-between;gap:10px;color:#708176;font-size:10px;margin-top:17px}
+.notice{display:none;background:#2a2115;color:var(--amber);border:1px solid #66502b;padding:11px 13px;border-radius:10px;margin:12px 0;font-size:11px}.notice.show{display:block}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:20;place-items:center;padding:18px;backdrop-filter:blur(8px)}.modal.open{display:grid}.dialog{width:min(620px,100%);max-height:92vh;overflow:auto;background:linear-gradient(145deg,#17231a,#0e1510);border:1px solid #3b5140;border-radius:18px;padding:21px;box-shadow:var(--shadow)}.dialog.wide{width:min(850px,100%)}.modal-head{margin-bottom:15px}.modal-head h2{font-size:19px;margin:0}.modal-head p{font-size:11px;color:var(--muted);margin:3px 0 0}.x{border:1px solid var(--line);background:#101811;color:var(--muted);width:34px;height:34px;border-radius:9px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:5px;min-width:0}.field label{font-size:10px;color:var(--muted);font-weight:650}.field input,.field select,.field textarea{width:100%}.field textarea{min-height:75px;resize:vertical}.full{grid-column:1/-1}.filebox{border:1px dashed #526a50;background:#101a13;padding:13px;border-radius:11px}.filebox input{padding:7px;border:0;background:transparent}.file-hint{font-size:10px;color:var(--muted)}.end{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}.form-message{font-size:11px;color:var(--muted);margin-top:10px;min-height:16px}
+.invoice-view{width:100%;height:min(75vh,780px);border:0;border-radius:10px;background:#fff}.invoice-img{max-width:100%;max-height:75vh;display:block;margin:auto;border-radius:9px}.invoice-actions{display:flex;justify-content:flex-end;margin-bottom:10px}
+@media(max-width:950px){.stats{grid-template-columns:repeat(2,1fr)}.ledger-layout{grid-template-columns:250px 1fr}}
+@media(max-width:700px){.wrap{padding:17px 13px 35px}.top{align-items:flex-start}.hero{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.ledger-panel{grid-column:auto}.ledger-layout{grid-template-columns:1fr}.party-side{border-right:0;border-bottom:1px solid var(--line)}.party-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:230px}.ledger-main{padding:14px}.table-head{flex-direction:column}.table-head .tools{width:100%;justify-content:stretch}.search{width:100%;min-width:0}.table-head .tools select{flex:1;min-width:0}.foot{flex-direction:column}.connection{white-space:normal}}
+@media(max-width:480px){.stats{gap:8px}.stat{padding:13px;min-height:105px}.stat strong{font-size:22px}.form{grid-template-columns:1fr}.full{grid-column:auto}.balance-cards{gap:6px}.mini-stat{padding:9px}.mini-stat b{font-size:14px}.party-list{grid-template-columns:1fr 1fr}.top .actions .btn{padding:8px 10px;font-size:11px}.chart{height:235px}}
 
-.transaction div {
-  flex: 1;
-}
-
-.transaction img {
-  max-width: 100px;
-  max-height: 100px;
-  border: 1px solid #ddd;
-  margin-left: 10px;
-}
-
-.transaction p {
-  margin: 5px 0;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.transaction strong {
-  font-weight: bold;
-}
-
-.invoice-img {
-  max-width: 150px;
-  max-height: 150px;
-  margin: 5px;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: transform 0.2s ease;
-}
-.invoice-img:hover {
-  transform: scale(1.1);
-}
-
-
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    canvas {
-      margin-top: 20px;
-    }
-.product{
-    background-color: #F0F8FF;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
-    padding: 10px;
-    animation: fadeIn 1s ease;
-    transition: all 0.3s ease;
-    border-bottom: 5px solid #50C878;
-  
-}
+/* Password gate, matching the Sales workspace */
+.auth-modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:20px;background:rgba(3,8,5,.82);backdrop-filter:blur(10px)}
+.auth-modal.open{display:grid}
+.auth-card{width:min(410px,100%);padding:28px;border:1px solid #3b513d;border-radius:20px;background:radial-gradient(380px 180px at 50% -10%,#344c2c66,transparent 75%),#111a13;box-shadow:0 28px 90px #0009}
+.auth-card h2{text-align:center;margin:8px 0;font-size:24px}
+.auth-card p{text-align:center;color:var(--muted);font-size:12px}
+.auth-card label{display:block;margin:18px 0 7px;font-size:11px;font-weight:800}
+.auth-card input{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:#0b120d;color:var(--text)}
+.auth-card button{margin-top:12px;width:100%}
+.auth-error{display:none;color:var(--red);font-size:12px;margin-top:8px}
+.auth-error.show{display:block}
 
 
+/* Party credit and adjustment workspace */
+.credit-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.credit-banner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 16px}
+.credit-tile{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#1a2b20,#101811)}
+.credit-tile small{display:block;color:var(--muted);font-size:10px}
+.credit-tile b{display:block;font-size:20px;margin-top:5px;letter-spacing:-.03em}
+.credit-tile.credit b{color:var(--mint)}.credit-tile.debt b{color:var(--amber)}
+.credit-note{font-size:10px;color:var(--muted);margin:6px 0 12px}
+.modal .hint{font-size:11px;color:var(--muted);margin-top:-3px}
+@media(max-width:650px){.credit-banner{grid-template-columns:1fr 1fr}.credit-banner .credit-tile:last-child{grid-column:1/-1}}
 
-  </style>
+</style>
 </head>
 <body>
-  <div class="container">
-    <h1>Products Import Data</h1>
-  
-    <!-- Seller Filter -->
-    <label for="seller-selector">Filter by Seller:</label>
-    <select id="seller-selector">
-      <!-- Dynamically populated options -->
-    </select>
-  
-    <!-- Company Tiles -->
-    <div id="company-list">
-      <!-- Dynamically populated tiles -->
-    </div>
-  
-    <!-- Details Section -->
-    <div id="details" class="details">
-      <h2 id="company-name">Company Name</h2>
-      <div id="product-details">
-        <!-- Dynamically populated product details -->
-      </div>
-    </div>
-  
-    <!-- Spending Graph -->
-    <canvas id="spendingChart" width="400" height="200"></canvas>
-    <canvas id="yearlyChart" width="400" height="200"></canvas>
+<main class="wrap">
+<header class="top">
+ <div class="brand"><div class="mark">KB</div><div><b>KHETRA BILASHA</b><small>Products · Factory accounts</small></div></div>
+ <div class="actions"><button class="btn ghost" id="refresh">↻ Refresh</button><button class="btn primary" id="newPurchase">＋ New expense</button></div>
+</header>
 
+<section class="hero">
+ <div><div class="eyebrow">Operations / Factory accounts</div><h1>Expenses, in control.</h1><p>Purchases, people, payments and invoices in one live workspace.</p></div>
+ <span class="connection" id="connection"><i class="dot" id="connectionDot"></i><span id="connectionText">Connecting to Google Sheets…</span></span>
+</section>
+<div class="notice" id="notice"></div>
+
+<section class="stats">
+ <article class="stat"><small>Total expenses</small><strong id="totalExpenses">₹0</strong><small id="recordCount">0 expense records</small></article>
+ <article class="stat"><small>Total paid</small><strong class="green" id="totalPaid">₹0</strong><small>Payments recorded</small></article>
+ <article class="stat"><small>Outstanding dues</small><strong class="yellow" id="totalDue">₹0</strong><small>Remaining payable balance</small></article>
+ <article class="stat"><small>Active parties</small><strong id="partyCount">0</strong><small id="typeCount">Across all expense types</small></article>
+</section>
+
+<section class="grid">
+ <article class="panel">
+  <div class="head"><div><h2>Expense trend</h2><small id="trendCaption">Monthly spend · 2027</small></div><div class="chart-tools"><select id="chartYear" class="select"></select></div></div>
+  <div class="chart"><canvas id="trendChart"></canvas></div>
+ </article>
+ <article class="panel">
+  <div class="head"><div><h2 id="mixTitle">Expense breakdown</h2><small id="mixCaption">Selected month · January</small></div><div class="segment"><button class="active" data-mix="type">By type</button><button data-mix="category">By category</button></div></div>
+  <div class="chart"><canvas id="mixChart"></canvas></div>
+ </article>
+</section>
+
+<section class="panel ledger-panel" style="margin-top:14px">
+ <div class="head"><div><h2>Party balances & ledger</h2><small>Outstanding balances and complete transaction history</small></div><small id="ledgerPartyCount">Select a party</small></div>
+ <div class="ledger-layout">
+  <aside class="party-side">
+   <div class="party-tabs" id="partyTabs">
+    <button class="active" data-party-type="Supplier">Suppliers</button>
+    <button data-party-type="Worker">Workers</button>
+    <button data-party-type="Driver">Drivers</button>
+    <button data-party-type="Utility">Utilities</button>
+    <button data-party-type="Other">Other</button>
+   </div>
+   <input class="party-search" id="partySearch" placeholder="Search name or ID…">
+   <div class="party-list" id="partyList"></div>
+  </aside>
+  <section class="ledger-main" id="ledgerMain">
+   <div class="empty-state"><div><div class="empty-icon">◎</div><b>Select a party to view its ledger</b><p>Payments, outstanding dues and invoice history will appear here.</p></div></div>
+  </section>
+ </div>
+</section>
+
+<section class="panel tablepanel">
+ <div class="head table-head">
+  <div><h2>Expense register</h2><small id="shown">All recorded expenses</small></div>
+  <div class="tools">
+   <input class="search" id="search" placeholder="Search name, ID, category or purchase ID…">
+   <select id="typeFilter"><option value="all">All types</option><option>Supplier</option><option>Worker</option><option>Driver</option><option>Utility</option><option>Other</option></select>
+   <select id="statusFilter"><option value="all">All payments</option><option value="due">With balance</option><option value="paid">Fully paid</option><option value="over">Overpaid</option></select>
   </div>
-  
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script>
-const fetchData = async () => {
-  try {
-    const response = await fetch("import.json");
-    if (!response.ok) throw new Error("Failed to fetch data");
-    return await response.json();
-  } catch (error) {
-    console.error("Error fetching data:", error);
-    return null;
-  }
-};
+ </div>
+ <div class="tablewrap"><table><thead><tr><th>Purchase / Date</th><th>ID</th><th>Name</th><th>Type</th><th>Category</th><th>Total</th><th>Paid</th><th>Due</th><th>Status</th><th>Invoice</th><th>Payments</th></tr></thead><tbody id="purchaseRows"><tr><td colspan="11">Connecting to Google Sheets…</td></tr></tbody></table></div>
+</section>
+<footer class="foot"><span>KHETRA BILASHA PRODUCTS · FACTORY ACCOUNTS</span><span id="updated">Waiting for live data</span></footer>
+</main>
 
-let selectedYear = new Date().getFullYear();
-let selectedSeller = "All Sellers";
+<div class="modal" id="purchaseModal"><div class="dialog">
+ <div class="modal-head"><div><h2>Record a new expense</h2><p>Every purchase, worker, driver and utility expense gets its own PurchaseID.</p></div><button class="x" data-close="purchaseModal">×</button></div>
+ <div class="form">
+  <div class="field"><label>DATE</label><input id="pDate" type="date"></div>
+  <div class="field"><label>PARTY ID / PHONE</label><input id="pPartyId" placeholder="Phone number or party ID"></div>
+  <div class="field"><label>NAME</label><input id="pName" placeholder="Person or business name"></div>
+  <div class="field"><label>TYPE</label><select id="pType"><option>Supplier</option><option>Worker</option><option>Driver</option><option>Utility</option><option>Other</option></select></div>
+  <div class="field"><label>CATEGORY</label><input id="pCategory" list="categoryOptions" placeholder="Plywood, Labour, Electricity…"><datalist id="categoryOptions"><option>Plywood</option><option>Cement</option><option>Hardware</option><option>FRP / Door materials</option><option>Labour</option><option>Transport</option><option>Electricity</option><option>Rent</option><option>Maintenance</option><option>Other</option></datalist></div>
+  <div class="field"><label>TOTAL AMOUNT (₹)</label><input id="pTotal" type="number" min="0.01" step="0.01" placeholder="0.00"></div>
+  <div class="field full"><label>INVOICE / BILL IMAGE OR PDF</label><div class="filebox"><input id="pInvoiceFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"><div class="file-hint" id="fileHint">Optional · JPG, PNG, WEBP or PDF · Max 8 MB</div></div></div>
+  <div class="field full"><label>NOTES</label><textarea id="pNotes" placeholder="Bill number, work details, quantity…"></textarea></div>
+ </div>
+ <div class="form-message" id="purchaseMessage"></div>
+ <div class="end"><button class="btn" data-close="purchaseModal">Cancel</button><button class="btn primary" id="savePurchase">Save expense</button></div>
+</div></div>
 
-const renderGraph = (monthlySpending, monthlyDetails) => {
-  const ctx = document.getElementById("spendingChart").getContext("2d");
-
-  const spendingData = {
-    labels: [
-      "January", "February", "March", "April", "May", "June", "July",
-      "August", "September", "October", "November", "December"
-    ],
-    datasets: [{
-      label: `Monthly Spending (${selectedYear}) - ${selectedSeller}`,
-      data: monthlySpending,
-      backgroundColor: "rgba(75, 192, 192, 0.2)",
-      borderColor: "rgba(75, 192, 192, 1)",
-      borderWidth: 1
-    }]
-  };
-
-  const config = {
-    type: "bar",
-    data: spendingData,
-    options: {
-      onClick: (event, elements) => {
-        if (elements.length > 0) {
-          const monthIndex = elements[0].index;
-          showMonthlyDetails(monthIndex, monthlyDetails);
-        }
-      },
-      scales: { y: { beginAtZero: true } }
-    }
-  };
-
-  // Clear previous graph instance
-  if (window.spendingChartInstance) {
-    window.spendingChartInstance.destroy();
-  }
-  window.spendingChartInstance = new Chart(ctx, config);
-};
+<div class="modal" id="paymentModal"><div class="dialog">
+ <div class="modal-head"><div><h2>Record payment</h2><p id="paymentFor">Add a partial or full payment.</p></div><button class="x" data-close="paymentModal">×</button></div>
+ <div class="form">
+  <div class="field"><label>PAYMENT DATE</label><input id="payDate" type="date"></div>
+  <div class="field"><label>AMOUNT (₹)</label><input id="payAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></div>
+  <div class="field"><label>PAYMENT MODE</label><select id="payMode"><option>Cash</option><option>UPI</option><option>Bank transfer</option><option>Cheque</option><option>Other</option></select></div>
+  <div class="field"><label>NOTE</label><input id="payNotes" placeholder="Transaction reference / details"></div>
+ </div>
+ <div class="form-message" id="paymentMessage"></div>
+ <div class="end"><button class="btn" data-close="paymentModal">Cancel</button><button class="btn primary" id="savePayment">Save payment</button></div>
+</div></div>
 
 
-const renderYearlyGraph = (companies) => {
-    const { yearlyData } = processTransactions(companies);
+<div class="modal" id="creditModal"><div class="dialog">
+ <div class="modal-head"><div><h2 id="creditTitle">Record advance</h2><p id="creditSubtitle">Track money given ahead of a bill.</p></div><button class="x" data-close="creditModal">×</button></div>
+ <div class="form">
+  <div class="field"><label>TRANSACTION DATE</label><input id="creditDate" type="date"></div>
+  <div class="field"><label>TRANSACTION</label><select id="creditAction"><option value="advance">Give advance / credit</option><option value="adjust">Apply credit to bill</option></select></div>
+  <div class="field"><label>AMOUNT (₹)</label><input id="creditAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></div>
+  <div class="field full" id="creditTargetWrap" hidden><label>APPLY TO EXPENSE</label><select id="creditTarget"></select><div class="hint">Choose the wage, purchase or expense this credit should settle.</div></div>
+  <div class="field"><label>PAYMENT MODE</label><select id="creditMode"><option>Cash</option><option>UPI</option><option>Bank transfer</option><option>Cheque</option><option>Other</option></select></div>
+  <div class="field"><label>NOTE</label><input id="creditNotes" placeholder="Reason / reference"></div>
+ </div>
+ <div class="form-message" id="creditMessage"></div>
+ <div class="end"><button class="btn" data-close="creditModal">Cancel</button><button class="btn primary" id="saveCredit">Save transaction</button></div>
+</div></div>
 
-    const sellerNames = Object.values(yearlyData).map(s => s.originalName);
-    const paidAmounts = Object.values(yearlyData).map(s => s.paid);
-    const remainingAmounts = Object.values(yearlyData).map(s => s.remaining);
+<div class="modal" id="invoiceModal"><div class="dialog wide">
+ <div class="modal-head"><div><h2>Invoice preview</h2><p id="invoiceCaption">Purchase document</p></div><button class="x" data-close="invoiceModal">×</button></div>
+ <div class="invoice-actions"><a class="btn small" id="openInvoice" target="_blank" rel="noopener">Open in Drive ↗</a></div>
+ <div id="invoiceContent"></div>
+</div></div>
 
-    const ctx = document.getElementById("yearlyChart").getContext("2d");
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbxPGuSEpxG8G7zeSsNDXYQop9qD3HsHp5m2u04UEX8EhS4lTMtZWkd1eGj8DPhPwh0Ogg/exec";
+const $ = id => document.getElementById(id);
+const money = n => "₹" + (Number(n)||0).toLocaleString("en-IN",{maximumFractionDigits:2});
+const today = () => { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let purchases=[], payments=[], trendChart=null, mixChart=null, selectedMonth=new Date().getMonth(), selectedYear=new Date().getFullYear(), mixMode="type", partyType="Supplier", selectedPartyKey="", paymentTarget=null;
 
-    if (window.yearlyChartInstance) {
-        window.yearlyChartInstance.destroy();
-    }
+function parseDate(value){
+ if(!value)return null;
+ if(value instanceof Date&&!isNaN(value))return value;
+ const raw=String(value);
+ const iso=raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+ if(iso)return new Date(Number(iso[1]),Number(iso[2])-1,Number(iso[3]));
+ const d=new Date(raw);return isNaN(d)?null:d;
+}
+function isoDate(value){const d=parseDate(value);return d?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`:"";}
+function dateLabel(value){const d=parseDate(value);return d?d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}):"Date unavailable";}
+function norm(s){return String(s??"").trim().toLowerCase();}
+function partyKey(p){return `${norm(p.Type)}|${norm(p.ID||p.Name)}`;}
+function paidFor(p){return payments.filter(x=>String(x.PurchaseID)===String(p.PurchaseID)).reduce((sum,x)=>sum+(Number(x.Amount)||0),0);}
+function enriched(p){const paid=paidFor(p),total=Number(p.Total)||0,due=total-paid;return {...p,Total:total,Paid:paid,Due:due,Status:due<0?"Overpaid":due===0?"Settled":paid>0?"Balance due":"Unpaid"};}
+function statusClass(s){return s==="Overpaid"?"over":s==="Settled"?"":"due";}
+function notify(message){$("notice").textContent=message;$("notice").classList.add("show");}
+function clearNotice(){$("notice").classList.remove("show");}
+function setConnection(ok,text){$("connectionText").textContent=text;$("connectionDot").classList.toggle("live",ok);}
+async function load(){
+ clearNotice();setConnection(false,"Refreshing…");
+ try{
+  const response=await fetch(API_URL,{cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const data=await response.json();
+  if(!data.success||!Array.isArray(data.purchases)||!Array.isArray(data.payments))throw new Error(data.error||"Unexpected API response");
+  purchases=data.purchases;payments=data.payments;credits=Array.isArray(data.credits)?data.credits:[];
+  setConnection(true,"Live · Google Sheets");
+  $("updated").textContent="Last refreshed "+new Date().toLocaleString("en-IN");
+  renderAll();
+ }catch(err){
+  setConnection(false,"Connection issue");
+  notify("Could not load records: "+err.message+". Check the Apps Script deployment and sheet headers.");
+  $("purchaseRows").innerHTML='<tr><td colspan="11">Unable to load records.</td></tr>';
+ }
+}
+function renderAll(){renderStats();renderCharts();renderParties();renderRows();}
+function renderStats(){
+ const rows=purchases.map(enriched),total=rows.reduce((s,p)=>s+p.Total,0),paid=rows.reduce((s,p)=>s+p.Paid,0),due=rows.reduce((s,p)=>s+Math.max(0,p.Due),0);
+ const keys=new Set(rows.map(partyKey));
+ $("totalExpenses").textContent=money(total);$("totalPaid").textContent=money(paid);$("totalDue").textContent=money(due);
+ $("recordCount").textContent=`${rows.length} expense records`;$("partyCount").textContent=keys.size;
+ const types=new Set(rows.map(p=>String(p.Type||"Other")));$("typeCount").textContent=`${types.size} expense types`;
+}
+function yearsAvailable(){const years=new Set([new Date().getFullYear()]);purchases.forEach(p=>{const d=parseDate(p.Date);if(d)years.add(d.getFullYear());});return [...years].sort((a,b)=>b-a);}
+function renderCharts(){
+ if(!window.Chart)return;
+ const yearEl=$("chartYear"),old=Number(yearEl.value);
+ yearEl.innerHTML=yearsAvailable().map(y=>`<option value="${y}">${y}</option>`).join("");
+ selectedYear=yearsAvailable().includes(old)?old:(yearsAvailable()[0]||new Date().getFullYear());yearEl.value=selectedYear;
+ const labels=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+ const vals=labels.map((_,i)=>purchases.filter(p=>{const d=parseDate(p.Date);return d&&d.getFullYear()===selectedYear&&d.getMonth()===i;}).reduce((s,p)=>s+(Number(p.Total)||0),0));
+ $("trendCaption").textContent=`Monthly spend · ${selectedYear}`;
+ if(trendChart)trendChart.destroy();
+ trendChart=new Chart($("trendChart"),{type:"bar",data:{labels,datasets:[{data:vals,backgroundColor:labels.map((_,i)=>i===selectedMonth?"#e0ff91":"#a9d85a"),hoverBackgroundColor:"#e0ff91",borderRadius:7,maxBarThickness:32,borderSkipped:false}]},options:{maintainAspectRatio:false,onClick:(evt,elements)=>{if(elements.length){selectedMonth=elements[0].index;renderCharts();}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>money(c.raw)}}},scales:{x:{grid:{display:false},ticks:{color:"#91a196",font:{size:10}}},y:{beginAtZero:true,grid:{color:"#26352b"},ticks:{color:"#91a196",callback:v=>v>=1000?"₹"+(v/1000)+"k":"₹"+v}}}}});
+ updateMixChart();
+}
+function updateMixChart(){
+ const monthName=new Date(selectedYear,selectedMonth,1).toLocaleDateString("en-IN",{month:"long",year:"numeric"});
+ $("mixCaption").textContent=`${monthName} · Click a bar to change month`;
+ const rows=purchases.filter(p=>{const d=parseDate(p.Date);return d&&d.getFullYear()===selectedYear&&d.getMonth()===selectedMonth;});
+ const key=mixMode==="type"?"Type":"Category",totals={};
+ rows.forEach(p=>{const k=String(p[key]||"Other");totals[k]=(totals[k]||0)+(Number(p.Total)||0);});
+ const entries=Object.entries(totals).sort((a,b)=>b[1]-a[1]);
+ $("mixTitle").textContent=mixMode==="type"?"Expense by party type":"Expense by category";
+ const colors=["#c8f169","#72d6a0","#f3c66b","#8aa8e8","#c28fe5","#e58f9b","#7dcbd1","#b8c38b"];
+ if(mixChart)mixChart.destroy();
+ mixChart=new Chart($("mixChart"),{type:"doughnut",data:{labels:entries.map(x=>x[0]),datasets:[{data:entries.map(x=>x[1]),backgroundColor:entries.map((_,i)=>colors[i%colors.length]),borderColor:"#111a14",borderWidth:4,hoverOffset:8}]},options:{maintainAspectRatio:false,cutout:"68%",plugins:{legend:{position:"bottom",labels:{color:"#b9c7bb",boxWidth:9,padding:13,font:{size:10}}},tooltip:{callbacks:{label:c=>`${c.label}: ${money(c.raw)}`}}}}});
+}
 
-    window.yearlyChartInstance = new Chart(ctx, {
-        type: "bar",
-        data: {
-            labels: sellerNames,
-            datasets: [
-                {
-                    label: "Total Paid",
-                    data: paidAmounts,
-                    backgroundColor: "rgba(75, 192, 192, 0.6)",
-                    borderColor: "rgba(75, 192, 192, 1)",
-                    borderWidth: 1
-                },
-                {
-                    label: "Remaining Payment",
-                    data: remainingAmounts,
-                    backgroundColor: "rgba(255, 99, 132, 0.6)",
-                    borderColor: "rgba(255, 99, 132, 1)",
-                    borderWidth: 1
-                }
-            ]
-        },
-        options: {
-            responsive: true,
-            onClick: (event, elements) => {
-                if (elements.length > 0) {
-                    const index = elements[0].index;
-                    const seller = sellerNames[index];
-                    showSellerDetails(seller, yearlyData[seller.toLowerCase()]);
-                }
-            },
-            scales: {
-                y: { beginAtZero: true }
-            }
-        }
-    });
-};
+function partyCredits(group){
+ const keyId=String(group.id||"");
+ const ownCredits=credits.filter(c=>String(c.PartyID||"")===keyId && norm(c.PartyType)===norm(group.type));
+ const advanceRows=ownCredits.filter(c=>c.Kind==="Advance");
+ const adjustmentRows=ownCredits.filter(c=>c.Kind==="Adjustment");
+ const usedAdvance=new Map();
+ adjustmentRows.forEach(a=>{if(a.SourceCreditID)usedAdvance.set(a.SourceCreditID,(usedAdvance.get(a.SourceCreditID)||0)+Number(a.Amount||0));});
+ const advances=advanceRows.reduce((s,a)=>s+Math.max(0,Number(a.Amount||0)-(usedAdvance.get(a.CreditID)||0)),0);
+ const overpayments=group.records.reduce((s,r)=>s+Math.max(0,Number(r.Paid||0)-Number(r.Total||0)),0);
+ const usedFromOverpay=adjustmentRows.filter(a=>String(a.SourcePurchaseID||"")).reduce((s,a)=>s+Number(a.Amount||0),0);
+ return {advances,overpayments:Math.max(0,overpayments-usedFromOverpay),totalCredit:Math.max(0,advances+overpayments-usedFromOverpay),adjustmentRows,ownCredits};
+}
+function renderParties(){
+ const rows=purchases.map(enriched),groups=new Map();
+ rows.filter(p=>norm(p.Type)===norm(partyType)).forEach(p=>{
+  const key=partyKey(p);if(!groups.has(key))groups.set(key,{key,id:String(p.ID||""),name:String(p.Name||"Unnamed"),type:String(p.Type||""),total:0,paid:0,due:0,records:[]});
+  const g=groups.get(key);g.total+=p.Total;g.paid+=p.Paid;g.due+=p.Due;g.records.push(p);
+ });
+ const list=[...groups.values()].sort((a,b)=>b.due-a.due||a.name.localeCompare(b.name));
+ const q=norm($("partySearch").value),filtered=list.filter(g=>norm(g.name+" "+g.id).includes(q));
+ $("ledgerPartyCount").textContent=`${list.length} ${partyType.toLowerCase()} parties`;
+ $("partyList").innerHTML=filtered.map(g=>`<button class="party-item ${g.key===selectedPartyKey?"active":""}" data-party="${esc(g.key)}"><span><b>${esc(g.name)}</b><small>${esc(g.id||"No ID")} · ${esc(g.type)}</small></span><span class="party-due">${money(Math.max(0,g.due-partyCredits(g).advances))}</span></button>`).join("")||'<div class="empty-state" style="min-height:100px">No parties found.</div>';
+ $("partyList").querySelectorAll("[data-party]").forEach(b=>b.addEventListener("click",()=>{selectedPartyKey=b.dataset.party;renderParties();renderLedger(list.find(g=>g.key===selectedPartyKey));}));
+ const selected=list.find(g=>g.key===selectedPartyKey);
+ if(selected)renderLedger(selected);
+ else if(filtered.length){selectedPartyKey=filtered[0].key;renderParties();}
+ else $("ledgerMain").innerHTML='<div class="empty-state"><div><div class="empty-icon">◎</div><b>No '+esc(partyType.toLowerCase())+' records yet</b><p>New records will appear here automatically.</p></div></div>';
+}
+function renderLedger(group){
+ if(!group)return;
+ const relatedPayments=payments.filter(pay=>group.records.some(p=>String(p.PurchaseID)===String(pay.PurchaseID))).sort((a,b)=>String(b.Date).localeCompare(String(a.Date)));
+ const creditInfo=partyCredits(group);
+ const adjustmentsIn=creditInfo.adjustmentRows.filter(a=>String(a.TargetPurchaseID||"")).reduce((s,a)=>s+Number(a.Amount||0),0);
+ const due=Math.max(0,group.due-creditInfo.advances);
+ const history=group.records.slice().sort((a,b)=>String(b.Date).localeCompare(String(a.Date)));
+ $("ledgerMain").innerHTML=`
+ <div class="person-top"><div><h3>${esc(group.name)}</h3><p>${esc(group.type)} · ID ${esc(group.id||"Not provided")} · ${group.records.length} linked records</p></div><span class="pill ${due>0?"due":""}">${due>0?"Balance due":"Settled"}</span></div>
+ <div class="balance-cards">
+  <div class="mini-stat"><small>Total assigned</small><b>${money(group.total)}</b></div>
+  <div class="mini-stat"><small>Actual payments</small><b class="green">${money(group.paid)}</b></div>
+  <div class="mini-stat"><small>Outstanding payable</small><b class="${due>0?"yellow":"green"}">${money(due)}</b></div>
+ </div>
+ <div class="credit-banner">
+  <div class="credit-tile credit"><small>Available advance / credit</small><b>${money(creditInfo.totalCredit)}</b></div>
+  <div class="credit-tile"><small>Standalone advances</small><b>${money(creditInfo.advances)}</b></div>
+  <div class="credit-tile debt"><small>Unallocated overpayments</small><b>${money(creditInfo.overpayments)}</b></div>
+ </div>
+ <div class="credit-actions">
+  <button class="btn primary" id="giveAdvance">＋ Give advance</button>
+  <button class="btn" id="applyCredit" ${creditInfo.totalCredit<=0?"disabled":""}>⇄ Apply credit to bill</button>
+ </div>
+ <div class="credit-note">Credits are never silently applied. Confirm each adjustment and keep the original payment history intact.</div>
+ <div class="person-top"><div><b style="font-size:12px">Expense history</b><p>Every purchase or work record linked to this party</p></div></div>
+ <div class="ledger-table-wrap"><table style="min-width:580px"><thead><tr><th>Date</th><th>Purchase ID</th><th>Category</th><th>Total</th><th>Paid</th><th>Due</th></tr></thead><tbody>
+ ${history.map(p=>`<tr><td>${dateLabel(p.Date)}</td><td>${esc(p.PurchaseID)}</td><td>${esc(p.Category||"Other")}</td><td>${money(p.Total)}</td><td class="green">${money(p.Paid)}</td><td class="yellow">${money(Math.max(0,p.Due-(creditInfo.adjustmentRows.filter(a=>String(a.TargetPurchaseID)===String(p.PurchaseID)).reduce((s,a)=>s+Number(a.Amount||0),0))))}</td></tr>`).join("")}
+ </tbody></table></div>
+ <div style="margin:18px 0 8px"><b style="font-size:12px">Payment history</b><span style="color:var(--muted);font-size:10px;margin-left:8px">${relatedPayments.length} payments</span></div>
+ <div class="ledger-table-wrap"><table style="min-width:520px"><thead><tr><th>Payment date</th><th>Purchase ID</th><th>Amount</th><th>Mode</th><th>Notes</th></tr></thead><tbody>
+ ${relatedPayments.map(p=>`<tr><td>${dateLabel(p.Date)}</td><td>${esc(p.PurchaseID)}</td><td class="green">${money(p.Amount)}</td><td>${esc(p.PaymentMode||"—")}</td><td>${esc(p.Notes||"—")}</td></tr>`).join("")||'<tr><td colspan="5" style="color:var(--muted)">No payments recorded yet.</td></tr>'}
+ </tbody></table></div>
+ <div style="margin:18px 0 8px"><b style="font-size:12px">Advance & adjustment history</b><span style="color:var(--muted);font-size:10px;margin-left:8px">${creditInfo.ownCredits.length} entries</span></div>
+ <div class="ledger-table-wrap"><table style="min-width:520px"><thead><tr><th>Date</th><th>Transaction</th><th>Amount</th><th>Reference</th><th>Notes</th></tr></thead><tbody>
+ ${creditInfo.ownCredits.slice().sort((a,b)=>String(b.Date).localeCompare(String(a.Date))).map(c=>`<tr><td>${dateLabel(c.Date)}</td><td>${esc(c.Kind==="Advance"?"Advance given":"Credit adjustment")}</td><td class="${c.Kind==="Advance"?"green":"yellow"}">${money(c.Amount)}</td><td>${esc(c.TargetPurchaseID||c.SourcePurchaseID||"Party balance")}</td><td>${esc(c.Notes||"—")}</td></tr>`).join("")||'<tr><td colspan="5" style="color:var(--muted)">No advance or adjustment entries yet.</td></tr>'}
+ </tbody></table></div>`;
+ $("giveAdvance").addEventListener("click",()=>openCreditModal(group,"advance"));
+ $("applyCredit").addEventListener("click",()=>openCreditModal(group,"adjust"));
+}
+function renderRows(){
+ const q=norm($("search").value),type=$("typeFilter").value,status=$("statusFilter").value;
+ const rows=purchases.map(enriched).filter(p=>{
+  const hay=[p.PurchaseID,p.ID,p.Name,p.Type,p.Category,p.Notes].join(" ").toLowerCase();
+  return hay.includes(q)&&(type==="all"||String(p.Type)===type)&&(status==="all"||(status==="due"&&p.Due>0)||(status==="paid"&&p.Due===0)||(status==="over"&&p.Due<0));
+ }).sort((a,b)=>String(b.Date).localeCompare(String(a.Date)));
+ $("shown").textContent=`Showing ${rows.length} of ${purchases.length} expense records`;
+ $("purchaseRows").innerHTML=rows.map((p,i)=>{
+  const related=payments.filter(x=>String(x.PurchaseID)===String(p.PurchaseID));
+  const paymentRows=related.map(x=>`<div class="payment-line"><span>${dateLabel(x.Date)}</span><b>${money(x.Amount)}</b><span>${esc(x.PaymentMode||"")}</span><span>${esc(x.Notes||"")}</span></div>`).join("");
+  return `<tr><td><b>${esc(p.PurchaseID||"")}</b><small style="display:block;color:var(--muted)">${dateLabel(p.Date)}</small></td><td>${esc(p.ID||"—")}</td><td><b>${esc(p.Name||"—")}</b></td><td>${esc(p.Type||"—")}</td><td>${esc(p.Category||"Other")}</td><td><b>${money(p.Total)}</b></td><td class="green">${money(p.Paid)}</td><td class="${p.Due>0?"yellow":p.Due<0?"red":"green"}">${money(p.Due)}</td><td><span class="pill ${statusClass(p.Status)}">${esc(p.Status)}</span></td><td>${p.InvoiceURL?`<button class="invoice-link" data-invoice="${esc(p.InvoiceURL)}" data-pid="${esc(p.PurchaseID)}">View invoice</button>`:"<small style='color:var(--muted)'>Not added</small>"}</td><td><button class="payment-toggle" data-pay="${esc(p.PurchaseID)}">${related.length} entries⌄</button> <button class="btn small" data-addpay="${esc(p.PurchaseID)}">＋ Pay</button> <button class="btn small" data-edit="${esc(p.PurchaseID)}">Edit</button></td></tr><tr class="payment-detail" id="paydetail-${i}" hidden><td colspan="11">${paymentRows||'<div class="payment-line">No payment entries yet.</div>'}</td></tr>`;
+ }).join("")||'<tr><td colspan="11" style="color:var(--muted);padding:25px;text-align:center">No matching expense records.</td></tr>';
+ $("purchaseRows").querySelectorAll("[data-pay]").forEach(b=>b.addEventListener("click",()=>{const tr=b.closest("tr").nextElementSibling;tr.hidden=!tr.hidden;}));
+ $("purchaseRows").querySelectorAll("[data-addpay]").forEach(b=>b.addEventListener("click",async()=>{if(await requestPurchaseAccess("record a payment"))openPayment(b.dataset.addpay);}));
+ $("purchaseRows").querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",async()=>{if(await requestPurchaseAccess("edit this expense"))openPurchaseForm(purchases.find(x=>String(x.PurchaseID)===b.dataset.edit));}));
+ $("purchaseRows").querySelectorAll("[data-invoice]").forEach(b=>b.addEventListener("click",()=>openInvoice(b.dataset.invoice,b.dataset.pid)));
+}
+function openModal(id){$(id).classList.add("open");}
+function closeModal(id){$(id).classList.remove("open");}
+let editingPurchaseId = null;
+function openPurchaseForm(p=null){
+ editingPurchaseId = p ? String(p.PurchaseID) : null;
+ $("purchaseModal").querySelector("h2").textContent = p ? "Edit expense" : "Record a new expense";
+ $("savePurchase").textContent = p ? "Save changes" : "Save expense";
+ $("pDate").value = p?.Date || today();
+ $("pPartyId").value = p?.ID || "";
+ $("pName").value = p?.Name || "";
+ $("pType").value = p?.Type || "Supplier";
+ $("pCategory").value = p?.Category || "Other";
+ $("pTotal").value = p?.Total ?? "";
+ $("pNotes").value = p?.Notes || "";
+ $("pInvoiceFile").value = "";
+ $("fileHint").textContent = p?.InvoiceURL ? "Invoice already attached. Choose a new file to replace it." : "Optional · JPG, PNG, WEBP or PDF · Max 8 MB";
+ $("purchaseMessage").textContent = "";
+ openModal("purchaseModal");
+}
+function openPayment(id){
+ paymentTarget=purchases.find(p=>String(p.PurchaseID)===String(id));if(!paymentTarget)return;
+ const p=enriched(paymentTarget);$("paymentFor").textContent=`${p.PurchaseID} · ${p.Name} · Remaining balance ${money(Math.max(0,p.Due))}`;
+ $("payDate").value=today();$("payAmount").value="";$("payNotes").value="";$("paymentMessage").textContent="";openModal("paymentModal");
+}
+function drivePreview(url){
+ const id=(String(url).match(/\/d\/([^/]+)/)||String(url).match(/[?&]id=([^&]+)/)||[])[1];
+ return id?`https://drive.google.com/file/d/${id}/preview`:url;
+}
+function openInvoice(url,pid){
+ $("invoiceCaption").textContent=`${pid} · Invoice document`;$("openInvoice").href=url;
+ const content=$("invoiceContent");
+ if(/\.(png|jpe?g|webp)(\?|$)/i.test(url)){
+  content.innerHTML=`<img class="invoice-img" src="${esc(url)}" alt="Invoice preview">`;
+ }else{
+  content.innerHTML=`<iframe class="invoice-view" src="${esc(drivePreview(url))}" title="Invoice preview" allow="autoplay"></iframe>`;
+ }
+ openModal("invoiceModal");
+}
+const PURCHASE_PAGE_PASSWORD = "8596@Kbp#";
+function requestPurchaseAccess(action="continue"){
+ return new Promise(resolve=>{
+  const modal=$("authModal"), form=$("authForm"), input=$("authPassword"), error=$("authError");
+  $("authDescription").textContent=`Enter the factory accounts password to ${action}.`;
+  input.value="";error.classList.remove("show");modal.classList.add("open");setTimeout(()=>input.focus(),50);
+  let done=false;
+  const finish=ok=>{if(done)return;done=true;modal.classList.remove("open");form.removeEventListener("submit",submit);$("authCancel").removeEventListener("click",cancel);modal.removeEventListener("click",outside);document.removeEventListener("keydown",keys);resolve(ok);};
+  const submit=e=>{e.preventDefault();if(input.value===PURCHASE_PAGE_PASSWORD){finish(true);return;}error.classList.add("show");input.value="";input.focus();};
+  const cancel=()=>finish(false),outside=e=>{if(e.target===modal)finish(false);},keys=e=>{if(e.key==="Escape")finish(false);};
+  form.addEventListener("submit",submit);$("authCancel").addEventListener("click",cancel);modal.addEventListener("click",outside);document.addEventListener("keydown",keys);
+ });
+}
+async function post(payload){
+ await fetch(API_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
+}
+function readFileAsDataURL(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error("Could not read invoice file."));reader.readAsDataURL(file);});}
 
 
-const showMonthlyDetails = (monthIndex, monthlyDetails) => {
-  const details = document.getElementById("details");
-  const productDetails = document.getElementById("product-details");
-
-  const transactions = monthlyDetails[monthIndex];
-  productDetails.innerHTML = "";
-
-  if (!transactions || transactions.length === 0) {
-    productDetails.innerHTML = "<p>No transactions for this month.</p>";
-    return;
-  }
-
-  const totalSpending = transactions.reduce((sum, { payment }) => sum + payment, 0);
-  productDetails.innerHTML += `<h3>Total Spending for ${transactions[0]?.month || ""}: ${totalSpending.toFixed(2)}</h3>`;
-
-  transactions.forEach(({ company, payment, date, notes }) => {
-    const transactionDiv = document.createElement("div");
-    transactionDiv.classList.add("transaction");
-    transactionDiv.innerHTML = `
-      <p><strong>Company:</strong> ${company}</p>
-      <p><strong>Date:</strong> ${date}</p>
-      <p><strong>Payment:</strong> ${payment.toFixed(2)}</p>
-      <p><strong>Notes:</strong> ${notes}</p>
-    `;
-    productDetails.appendChild(transactionDiv);
-  });
-
-  details.style.display = "block";
-};
-
-
-const processTransactions = (companies) => {
-    const monthlySpending = Array(12).fill(0);
-    const monthlyDetails = Array.from({ length: 12 }, () => []);
-
-    const yearlyData = {}; // Store yearly paid & remaining per seller
-
-    companies.forEach(company => {
-        const seller = company.name.trim().toLowerCase();
-
-        // Initialize seller in yearly data if not already present
-        if (!yearlyData[seller]) {
-            yearlyData[seller] = { paid: 0, remaining: 0, originalName: company.name };
-        }
-
-        // If filtering by seller, skip others
-        if (selectedSeller !== "All Sellers" && seller !== selectedSeller.trim().toLowerCase()) {
-            return;
-        }
-
-        company.products.forEach(product => {
-            product.transactions.forEach(transaction => {
-                const transactionDate = new Date(transaction.date);
-                const transactionYear = transactionDate.getFullYear();
-                const month = transactionDate.getMonth(); // 0 = January, 11 = December
-
-                if (transactionYear === selectedYear) {
-                    const payment = Number(transaction.payment) || 0;
-
-                    // Monthly Calculation
-                    monthlySpending[month] += payment;
-                    monthlyDetails[month].push({
-                        company: company.name,
-                        payment: payment,
-                        date: transaction.date,
-                        notes: transaction.notes || "No notes available",
-                        month: new Intl.DateTimeFormat('en-US', { month: 'long' }).format(transactionDate) // Get month name dynamically
-                    });
-                }
-            });
-
-            // Yearly Calculation (Total Paid & Remaining)
-            yearlyData[seller].paid += Number(product.paid) || 0;
-            yearlyData[seller].remaining += (Number(product.totalAmount) || 0) - (Number(product.paid) || 0);
-        });
-    });
-
-    return { monthlySpending, monthlyDetails, yearlyData };
-};
-
-function showSellerDetails(sellerName, sellerData) {
-      console.log("Seller Details:", sellerName, sellerData);
-      const details = document.getElementById("details");
-      const productDetails = document.getElementById("product-details");
-      productDetails.innerHTML = `
-          <h2>${sellerName}</h2>
-          <p><strong>Total Paid:</strong> ${sellerData.paid.toFixed(2)}</p>
-          <p><strong>Total Remaining:</strong> ${sellerData.remaining.toFixed(2)}</p>
-      `;
-      details.style.display = "block";
-      details.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
-
-const renderFilters = (companies) => {
-  const sellerSelector = document.getElementById("seller-selector");
-  const uniqueSellers = ["All Sellers", ...new Set(companies.map(company => company.name))];
-
-  sellerSelector.innerHTML = ""; // Clear existing options
-
-  uniqueSellers.forEach(seller => {
-    const option = document.createElement("option");
-    option.value = seller;
-    option.textContent = seller;
-    if (seller === selectedSeller) option.selected = true;
-    sellerSelector.appendChild(option);
-  });
-
-  sellerSelector.addEventListener("change", (e) => {
-    selectedSeller = e.target.value;
-    updateGraph(companies);
-  });
-};
-
-const updateGraph = (companies) => {
-  const { monthlySpending, monthlyDetails } = processTransactions(companies);
-  renderGraph(monthlySpending, monthlyDetails);
-};
-
-const initPage = async () => {
-  const data = await fetchData();
-  if (!data) return;
-
-  const companyList = document.getElementById("company-list");
-
-  renderFilters(data.companies);
-  updateGraph(data.companies);  // ✅ Monthly Graph
-  renderYearlyGraph(data.companies); // ✅ Yearly Graph (Fix)
-
-  data.companies.forEach(company => {
-    const tile = document.createElement("div");
-    tile.classList.add("company-tile");
-    tile.innerHTML = `
-      <div>
-        <h3>${company.name}</h3>
-        <p>${company.details}</p>
-      </div>
-      <div>&#9654;</div>
-    `;
-
-    tile.addEventListener("click", () => {
-      const details = document.getElementById("details");
-      const productDetails = document.getElementById("product-details");
-
-      if (details.style.display === "block" && document.getElementById("company-name").textContent === company.name) {
-        details.style.display = "none";
-        return;
-    }
-
-    
-      document.getElementById("company-name").textContent = company.name;
-      productDetails.innerHTML = "";
-
-      company.products.forEach(product => {
-        const productDiv = document.createElement("div");
-        productDiv.classList.add("product");
-        productDiv.innerHTML = `
-          <div>
-            <p><strong>Product:</strong> ${product.name}</p>
-               <p><strong>Date:</strong> ${product.Date}</p>
-            <p><strong>Total Amount:</strong> ${product.totalAmount.toFixed(2)}</p>
-            <p><strong>Paid:</strong> ${product.paid.toFixed(2)}</p>
-            <p><strong>Remaining:</strong> ${product.totalAmount-product.paid}</p>
-          </div>
-        `;
-
-        details.style.display = "block";
-
-    // Smooth scrolling to the details section
-    details.scrollIntoView({ behavior: "smooth", block: "start" });
-
-    // Stop event propagation to prevent immediate closing when clicking inside the details section
-    event.stopPropagation();
-    document.addEventListener("click", (event) => {
-    const details = document.getElementById("details");
-    if (details.style.display === "block" && !details.contains(event.target) && !event.target.closest(".company-tile")) {
-        details.style.display = "none";
-    }
+function openCreditModal(group,mode){
+ creditTargetParty=group;
+ $("creditTitle").textContent=mode==="advance"?"Give party advance":"Apply available credit";
+ $("creditSubtitle").textContent=mode==="advance"?"Record money paid before a bill or wage is due.":"Allocate existing credit to a specific expense.";
+ $("creditDate").value=today();$("creditAction").value=mode;$("creditAmount").value="";$("creditNotes").value="";$("creditMessage").textContent="";
+ const targets=group.records.filter(p=>Number(p.Due)>0);
+ $("creditTarget").innerHTML=targets.map(p=>`<option value="${esc(p.PurchaseID)}">${esc(p.PurchaseID)} · ${esc(p.Category||p.Type)} · Due ${money(p.Due)}</option>`).join("");
+ $("creditTargetWrap").hidden=mode!=="adjust";
+ $("creditAmount").max=mode==="adjust"?partyCredits(group).totalCredit:"";
+ openModal("creditModal");
+}
+$("creditAction").addEventListener("change",()=>{$("creditTargetWrap").hidden=$("creditAction").value!=="adjust";});
+$("saveCredit").addEventListener("click",async()=>{
+ if(!creditTargetParty)return;
+ if(!await requestPurchaseAccess("record an advance or adjustment"))return;
+ const mode=$("creditAction").value,amount=Number($("creditAmount").value);
+ if(!Number.isFinite(amount)||amount<=0){$("creditMessage").textContent="Enter a valid amount.";return;}
+ if(mode==="adjust"&&!$("creditTarget").value){$("creditMessage").textContent="Choose an expense to adjust.";return;}
+ const btn=$("saveCredit");btn.disabled=true;btn.textContent="Saving…";
+ try{
+  await post({action:mode==="advance"?"addAdvance":"applyCredit",Date:$("creditDate").value||today(),PartyID:creditTargetParty.id,PartyName:creditTargetParty.name,PartyType:creditTargetParty.type,Amount:amount,TargetPurchaseID:mode==="adjust"?$("creditTarget").value:"",PaymentMode:$("creditMode").value,Notes:$("creditNotes").value.trim()});
+  $("creditMessage").textContent="Transaction submitted. Refreshing ledger…";
+  setTimeout(async()=>{closeModal("creditModal");btn.disabled=false;btn.textContent="Save transaction";await load();},1500);
+ }catch(err){$("creditMessage").textContent="Could not save: "+err.message;btn.disabled=false;btn.textContent="Save transaction";}
 });
-        const transactionDiv = document.createElement("div");
-        transactionDiv.innerHTML = "<strong>Transactions:</strong>";
 
-        
-
-        product.transactions.forEach(transaction => {
-          const transactionDetails = document.createElement("div");
-          transactionDetails.classList.add("transaction");
-          transactionDetails.innerHTML = `
-            <p><strong>Date:</strong> ${transaction.date}</p>
-            <p><strong>Payment:</strong> ${transaction.payment.toFixed(2)}</p>
-            <p><strong>Notes:</strong> ${transaction.notes || "No notes available"}</p>
-          `;
-          transactionDiv.appendChild(transactionDetails);
-        });
-
-        productDiv.appendChild(transactionDiv);
-
-        // Add invoice images section
-        if (product.invoiceImages && product.invoiceImages.length > 0) {
-          const invoiceDiv = document.createElement("div");
-          invoiceDiv.innerHTML = "<strong>Invoice Images:</strong>";
-          product.invoiceImages.forEach(image => {
-            const img = document.createElement("img");
-            img.src = image;
-            img.alt = `Invoice for ${product.name}`;
-            img.classList.add("invoice-img");
-            invoiceDiv.appendChild(img);
-          });
-          productDiv.appendChild(invoiceDiv);
-        }
-
-        productDetails.appendChild(productDiv);
-      });
-
-      details.style.display = "block";
-    });
-
-    companyList.appendChild(tile);
-  });
-
-  updateGraph(data.companies);
-};
-
-
-
-
-initPage();
-
-
-
-  </script>
+$("newPurchase").addEventListener("click",async()=>{if(await requestPurchaseAccess("record a new expense"))openPurchaseForm();});
+$("pInvoiceFile").addEventListener("change",()=>{const f=$("pInvoiceFile").files[0];$("fileHint").textContent=f?`${f.name} · ${(f.size/1024/1024).toFixed(2)} MB`:"Optional · JPG, PNG, WEBP or PDF · Max 8 MB";});
+$("savePurchase").addEventListener("click",async()=>{
+ const name=$("pName").value.trim(),type=$("pType").value,total=Number($("pTotal").value),file=$("pInvoiceFile").files[0];
+ if(!name||!Number.isFinite(total)||total<=0){$("purchaseMessage").textContent="Enter a party name and a valid total amount.";return;}
+ if(file&&file.size>8*1024*1024){$("purchaseMessage").textContent="Invoice must be smaller than 8 MB.";return;}
+ const btn=$("savePurchase");btn.disabled=true;btn.textContent="Saving…";$("purchaseMessage").textContent="Sending expense to Google Sheets…";
+ try{
+  const payload={action:editingPurchaseId?"updatePurchase":"addPurchase",PurchaseID:editingPurchaseId,Date:$("pDate").value||today(),ID:$("pPartyId").value.trim(),Name:name,Type:type,Category:$("pCategory").value.trim()||"Other",Total:total,Notes:$("pNotes").value.trim()};
+  if(file){payload.invoiceDataUrl=await readFileAsDataURL(file);payload.invoiceFileName=file.name;}
+  await post(payload);
+  $("purchaseMessage").textContent=editingPurchaseId?"Update request sent. Checking Google Sheets…":"Request sent. Checking Google Sheets…";
+  setTimeout(async()=>{closeModal("purchaseModal");btn.disabled=false;btn.textContent="Save expense";editingPurchaseId=null;await load();},1700);
+ }catch(err){$("purchaseMessage").textContent="Could not send: "+err.message;btn.disabled=false;btn.textContent="Save expense";}
+});
+$("savePayment").addEventListener("click",async()=>{
+ if(!await requestPurchaseAccess("record a payment"))return;
+ const amount=Number($("payAmount").value);if(!paymentTarget||!Number.isFinite(amount)||amount<=0){$("paymentMessage").textContent="Enter a valid payment amount.";return;}
+ const btn=$("savePayment");btn.disabled=true;btn.textContent="Saving…";$("paymentMessage").textContent="Recording payment…";
+ try{
+  await post({action:"addPayment",PurchaseID:paymentTarget.PurchaseID,Date:$("payDate").value||today(),Amount:amount,PaymentMode:$("payMode").value,Notes:$("payNotes").value.trim()});
+  setTimeout(async()=>{closeModal("paymentModal");btn.disabled=false;btn.textContent="Save payment";await load();},1500);
+ }catch(err){$("paymentMessage").textContent="Could not send: "+err.message;btn.disabled=false;btn.textContent="Save payment";}
+});
+$("refresh").addEventListener("click",load);
+$("search").addEventListener("input",renderRows);$("typeFilter").addEventListener("change",renderRows);$("statusFilter").addEventListener("change",renderRows);
+$("chartYear").addEventListener("change",()=>{selectedYear=Number($("chartYear").value);renderCharts();});
+$("partySearch").addEventListener("input",renderParties);
+$("partyTabs").querySelectorAll("[data-party-type]").forEach(b=>b.addEventListener("click",()=>{partyType=b.dataset.partyType;selectedPartyKey="";$("partyTabs").querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));renderParties();}));
+document.querySelectorAll("[data-mix]").forEach(b=>b.addEventListener("click",()=>{mixMode=b.dataset.mix;document.querySelectorAll("[data-mix]").forEach(x=>x.classList.toggle("active",x===b));updateMixChart();}));
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeModal(b.dataset.close)));
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeModal(m.id);}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal.open").forEach(m=>closeModal(m.id));});
+load();
+</script>
 </body>
 </html>
