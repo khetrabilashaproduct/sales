@@ -62,7 +62,9 @@ button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1440px;m
    <label>Sale ID<input id="fSaleID" placeholder="e.g. S0127013"></label>
    <label>Customer name<input id="fCustomer" placeholder="Customer name"></label>
    <label>Phone number<input id="fPhone" inputmode="tel" placeholder="Phone number"></label>
-   <label>Total amount (₹)<input id="fAmount" type="number" min="0" step="0.01" placeholder="0"></label>
+   <label>Original amount (₹)<input id="fAmount" type="number" min="0" step="0.01" placeholder="0"></label>
+   <label>Discount (₹)<input id="fDiscount" type="number" min="0" step="0.01" value="0" placeholder="0"></label>
+   <p class="wide muted" id="fNetPreview">Net payable: ₹0.00</p>
    <label class="wide">Product details<textarea id="fProducts" rows="4" placeholder="4ft Nanda- 5x500=2500&#10;4ft Plate- 2x600=1200"></textarea></label>
    <label>Initial payment (₹)<input id="fPaid" type="number" min="0" step="0.01" value="0"></label>
    <label>Payment description<input id="fPaymentNote" placeholder="Cash / UPI / Bank"></label>
@@ -193,6 +195,15 @@ async function load(){
  }
 }
 
+function updateNetPreview(){
+ const gross=Number($("fAmount").value)||0, discount=Number($("fDiscount").value)||0;
+ const net=Math.max(0,gross-discount);
+ $("fNetPreview").textContent="Net payable: "+money(net);
+ $("fPaid").max=net;
+}
+$("fAmount").addEventListener("input",updateNetPreview);
+$("fDiscount").addEventListener("input",updateNetPreview);
+
 let editingSaleId = null;
 function openSaleForm(sale=null){
  editingSaleId = sale ? String(sale.saleID||"") : null;
@@ -202,7 +213,9 @@ function openSaleForm(sale=null){
  $("fCustomer").value = sale?.customer || "";
  $("fPhone").value = sale?.phoneNumber || "";
  $("fProducts").value = Array.isArray(sale?.products) ? sale.products.join("\n") : (sale?.products||"");
- $("fAmount").value = sale?.amount ?? "";
+ $("fAmount").value = sale?.grossAmount ?? ((Number(sale?.amount)||0)+(Number(sale?.discount)||0));
+ $("fDiscount").value = sale?.discount ?? 0;
+ updateNetPreview();
  $("fPaid").value = sale?.totalPaid ?? 0;
  $("fPaymentNote").value = "";
  $("fInvoice").value = sale?.invoiceUrl || "";
@@ -215,14 +228,14 @@ $("closeSale").addEventListener("click",()=>{$("saleModal").classList.remove("op
 $("cancelSale").addEventListener("click",()=>{$("saleModal").classList.remove("open");});
 $("saveSale").addEventListener("click",async()=>{
  const saleID=$("fSaleID").value.trim(), customer=$("fCustomer").value.trim(), phoneNumber=$("fPhone").value.trim();
- const products=$("fProducts").value.trim(), amount=Number($("fAmount").value), totalPaid=Number($("fPaid").value||0), invoiceUrl=$("fInvoice").value.trim();
- if(!saleID||!customer||!products||!Number.isFinite(amount)||amount<=0||!Number.isFinite(totalPaid)||totalPaid<0||totalPaid>amount){
-  $("saleFormMessage").textContent="Enter Sale ID, customer, product details and valid amounts. Payment cannot exceed total.";return;
+ const products=$("fProducts").value.trim(), grossAmount=Number($("fAmount").value), discount=Number($("fDiscount").value||0), amount=grossAmount-discount, totalPaid=Number($("fPaid").value||0), invoiceUrl=$("fInvoice").value.trim();
+ if(!saleID||!customer||!products||!Number.isFinite(grossAmount)||grossAmount<=0||!Number.isFinite(discount)||discount<0||discount>=grossAmount||!Number.isFinite(totalPaid)||totalPaid<0||totalPaid>amount){
+  $("saleFormMessage").textContent="Enter valid details. Discount must be lower than original amount, and payment cannot exceed net payable.";return;
  }
  if(!editingSaleId && allSales.some(x=>String(x.saleID).toLowerCase()===saleID.toLowerCase())){
   $("saleFormMessage").textContent="This Sale ID already exists. Choose a unique ID.";return;
  }
- const payload={action:editingSaleId?"updateSale":"createSale",saleID,customer,phoneNumber,products,amount,totalPaid,invoiceUrl,paymentDescription:$("fPaymentNote").value.trim()};
+ const payload={action:editingSaleId?"updateSale":"createSale",saleID,customer,phoneNumber,products,amount:grossAmount,discount,totalPaid,invoiceUrl,paymentDescription:$("fPaymentNote").value.trim()};
  $("saveSale").disabled=true;$("saleFormMessage").textContent="Sending to Google Sheets…";
  try{
   await fetch(API_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
