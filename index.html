@@ -1,4 +1,5 @@
 
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -76,7 +77,11 @@ button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1440px;m
 .activity-compare-item{display:grid;grid-template-columns:1fr auto;gap:7px 10px;align-items:center}.activity-compare-item span{font-size:10px;color:var(--muted)}.activity-compare-item strong{font-size:12px;font-variant-numeric:tabular-nums}.activity-mini-track{grid-column:1/-1;height:7px;border-radius:20px;background:#29372b;overflow:hidden}.activity-mini-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#739d45,#d2fa7c);border-radius:20px;transition:width .45s}.activity-mini-track i.previous{background:linear-gradient(90deg,#426b59,#7ac9a0)}
 .activity-growth{border-left:1px solid #344637;padding-left:15px;display:grid;gap:3px}.activity-growth small{font-size:9px;color:var(--muted);letter-spacing:.12em}.activity-growth strong{font-size:25px;letter-spacing:-.05em;color:var(--lime)}.activity-growth strong.down{color:var(--amber)}.activity-growth span{font-size:9px;color:var(--muted)}
 @media(max-width:700px){.activity-controls{width:100%}.activity-controls .select{flex:1;min-width:0}.activity-compare-grid{grid-template-columns:1fr 1fr}.activity-growth{grid-column:1/-1;border-left:0;border-top:1px solid #344637;padding:10px 0 0}.activity-compare-title{align-items:flex-start;flex-direction:column}}
-.invoice-upload-field{display:grid;gap:7px}.invoice-upload-field input[type=file]{width:100%;padding:12px;border:1px dashed var(--line);border-radius:10px;background:var(--panel2);color:var(--muted)}.invoice-upload-field{display:grid;gap:7px}.invoice-upload-field input[type=file]{width:100%;padding:12px;border:1px dashed var(--line);border-radius:10px;background:var(--panel2);color:var(--muted)}</style>
+.invoice-upload-field{display:grid;gap:7px}.invoice-upload-field input[type=file]{width:100%;padding:12px;border:1px dashed var(--line);border-radius:10px;background:var(--panel2);color:var(--muted)}.invoice-upload-field{display:grid;gap:7px}.invoice-upload-field input[type=file]{width:100%;padding:12px;border:1px dashed var(--line);border-radius:10px;background:var(--panel2);color:var(--muted)}.register-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.register-date{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px}
+.register-date .date-filter{min-width:135px}
+@media(max-width:760px){.register-toolbar{width:100%;align-items:stretch}.register-toolbar .search,.register-toolbar .select{width:100%;max-width:none}.register-date{flex:1;justify-content:space-between}.register-date .date-filter{flex:1;min-width:0}.register-toolbar .range-clear{flex:1}}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -94,13 +99,10 @@ button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1440px;m
 <section class="stats">
   <article class="stat accent"><div class="label">Total sales value</div><div class="value" id="totalSales">₹0</div><div class="sub" id="saleCount">0 sales recorded</div></article>
   <article class="stat"><div class="label">Amount collected</div><div class="value paid" id="collected">₹0</div><div class="sub">Total paid by customers</div></article>
-  <article class="stat"><div class="label">Outstanding</div><div class="value hold" id="outstanding">₹0</div><div class="sub" id="rangeOutstandingMeta">Amount still on hold · all dates</div>
-    <div class="range-controls">
-      <label>From <input class="date-filter" id="dateFrom" type="date" aria-label="Outstanding sale date from"></label>
-      <label>To <input class="date-filter" id="dateTo" type="date" aria-label="Outstanding sale date to"></label>
-      <button class="range-clear" id="clearDateRange" type="button">Clear</button>
-    </div>
+  <article class="stat"><div class="label">Delivered outstanding</div><div class="value hold" id="outstanding">₹0</div><div class="sub" id="rangeOutstandingMeta">Balance owed on delivered products · all dates</div>
+
   </article>
+  <article class="stat"><div class="label">Pending delivery value</div><div class="value" id="pendingDeliveryValue">₹0</div><div class="sub" id="pendingDeliveryCount">0 orders awaiting collection</div></article>
   <article class="stat"><div class="label">Today's sales</div><div class="value" id="todaySales">₹0</div><div class="sub" id="todayCount">0 sales today</div></article>
 </section>
 <section class="content">
@@ -124,8 +126,15 @@ button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1440px;m
 </section>
 
 <section class="panel sales">
-  <div class="panel-head"><div><h2>Sales register</h2><div class="muted" style="font-size:11px;margin-top:3px" id="resultCount">All recorded sales</div></div><div class="toolbar"><input class="search" id="search" placeholder="Search customer, product or Sale ID…"><select class="select" id="status"><option value="all">All payments</option><option value="hold">With balance</option><option value="paid">Fully paid</option></select></div></div>
-  <div class="table-scroll"><table><thead><tr><th>Customer / Sale ID</th><th>Sale date</th><th>Products</th><th>Total amount</th><th>Total paid</th><th>On hold</th><th>Status</th><th>Payments</th></tr></thead><tbody id="salesBody"><tr><td colspan="8" class="loading">Connecting to your sales sheet…</td></tr></tbody></table></div>
+  <div class="panel-head"><div><h2>Sales register</h2><div class="muted" style="font-size:11px;margin-top:3px" id="resultCount">All recorded sales</div></div><div class="toolbar register-toolbar">
+    <input class="search" id="search" placeholder="Search customer, product or Sale ID…">
+    <select class="select" id="status"><option value="all">All orders</option><option value="hold">Delivered with balance</option><option value="paid">Delivered fully paid</option><option value="pending">Pending delivery</option></select>
+    <label class="register-date">From <input class="date-filter" id="dateFrom" type="date" aria-label="Sales register start date"></label>
+    <label class="register-date">To <input class="date-filter" id="dateTo" type="date" aria-label="Sales register end date"></label>
+    <button class="range-clear" id="todayDateRange" type="button">Today</button>
+    <button class="range-clear" id="clearDateRange" type="button">All dates</button>
+   </div></div>
+  <div class="table-scroll"><table><thead><tr><th>Customer / Sale ID</th><th>Sale date</th><th>Products</th><th>Total amount</th><th>Total paid</th><th>On hold</th><th>Delivery / payment</th><th>Payments</th></tr></thead><tbody id="salesBody"><tr><td colspan="8" class="loading">Connecting to your sales sheet…</td></tr></tbody></table></div>
 </section>
 <footer class="foot"><span>KHETRA BILASHA PRODUCTS · SALES DESK</span><span id="updated">Waiting for data</span></footer>
 </div>
@@ -146,8 +155,15 @@ button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1440px;m
    <label>Discount (₹)<input id="fDiscount" type="number" min="0" step="0.01" value="0" placeholder="0"></label>
    <p class="wide muted" id="fNetPreview">Net payable: ₹0.00</p>
    <label class="wide">Product details<textarea id="fProducts" rows="4" placeholder="4ft Nanda- 5x500=2500&#10;4ft Plate- 2x600=1200"></textarea></label>
-   <label>Initial payment (₹)<input id="fPaid" type="number" min="0" step="0.01" value="0"></label>
+   <label id="fPaidLabel">Initial payment (₹)<input id="fPaid" type="number" min="0" step="0.01" value="0"></label>
    <label>Payment description<input id="fPaymentNote" placeholder="Cash / UPI / Bank"></label>
+   <label>Product delivery status
+    <select id="fDeliveryStatus" class="select">
+     <option value="Delivered">Delivered / customer collected</option>
+     <option value="Pending">Pending delivery / advance booking</option>
+    </select>
+   </label>
+   <label>Delivered date<input id="fDeliveredDate" type="date"></label>
    <div class="wide invoice-upload-field">
     <label>INVOICE IMAGE OR PDF</label>
     <input id="fInvoiceFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf">
@@ -257,10 +273,15 @@ function daysSince(date, reference=new Date()){
 function customerKey(s){
  return String(s.phoneNumber||s.customer||s.saleID||"").trim().toLowerCase();
 }
+function isDelivered(s){
+ // Older records with a blank DeliveryStatus are treated as delivered
+ // so existing sales keep their previous outstanding classification.
+ return !s.deliveryStatus || s.deliveryStatus === "Delivered";
+}
 function updateOutstandingRange(){
  const from=$("dateFrom").value, to=$("dateTo").value;
  const selected=allSales.filter(s=>{
-  if((Number(s.onHold)||0)<=0) return false;
+  if(!isDelivered(s)||(Number(s.onHold)||0)<=0) return false;
   const d=saleDate(s);
   if(!d) return false;
   const iso=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
@@ -270,13 +291,19 @@ function updateOutstandingRange(){
  const customers=new Set(selected.map(customerKey)).size;
  $("outstanding").textContent=money(total);
  $("rangeOutstandingMeta").textContent=from||to
-  ? `${customers} customers · ${selected.length} unpaid sales in selected date range`
-  : `${customers} customers · ${selected.length} unpaid sales · all dates`;
+  ? `${customers} customers · ${selected.length} delivered unpaid sales in selected date range`
+  : `${customers} customers · ${selected.length} delivered unpaid sales · all dates`;
 }
 function render(){
- const total=allSales.reduce((a,s)=>a+(Number(s.amount)||0),0), paid=allSales.reduce((a,s)=>a+(Number(s.totalPaid)||0),0), hold=allSales.reduce((a,s)=>a+(Number(s.onHold)||0),0), pct=total?Math.round(paid/total*100):0;
+ const total=allSales.reduce((a,s)=>a+(Number(s.amount)||0),0);
+ const paid=allSales.reduce((a,s)=>a+(Number(s.totalPaid)||0),0);
+ const hold=allSales.filter(isDelivered).reduce((a,s)=>a+(Number(s.onHold)||0),0);
+ const pending=allSales.filter(s=>!isDelivered(s));
+ const pendingValue=pending.reduce((a,s)=>a+(Number(s.amount)||0),0);
+ const pct=total?Math.round(paid/total*100):0;
  const today=allSales.filter(isTodaySale), todayTotal=today.reduce((a,s)=>a+(Number(s.amount)||0),0);
  $("totalSales").textContent=money(total);$("collected").textContent=money(paid);$("outstanding").textContent=money(hold);$("saleCount").textContent=allSales.length+" sales recorded";
+ $("pendingDeliveryValue").textContent=money(pendingValue);$("pendingDeliveryCount").textContent=pending.length+" orders awaiting collection";
  $("todaySales").textContent=money(todayTotal);$("todayCount").textContent=today.length+" sales today";
  updateOutstandingRange();
  $("collectedPct").textContent=pct+"%";$("holdPct").textContent=(total?Math.round(hold/total*100):0)+"%";$("paidBar").style.width=Math.min(100,pct)+"%";$("holdBar").style.width=Math.min(100,total?hold/total*100:0)+"%";
@@ -315,29 +342,49 @@ function drawActivity(){
  $("activityChangeNote").textContent=previous===0?(current?"No sales in previous period":"No sales in either period"):`${change>=0?"Up":"Down"} ${money(Math.abs(current-previous))}`;
  $("activityCompareCaption").textContent=caption;
 }
+function dateValueToISO(value){
+ if(!value) return "";
+ if(value instanceof Date && !Number.isNaN(value.getTime())) return localISODate(value);
+ const raw=String(value).trim();
+ if(/^\\d{4}-\\d{2}-\\d{2}/.test(raw)) return raw.slice(0,10);
+ const dmy=raw.match(/^(\\d{1,2})[\\/-](\\d{1,2})[\\/-](\\d{4})$/);
+ if(dmy) return `${dmy[3]}-${String(dmy[2]).padStart(2,"0")}-${String(dmy[1]).padStart(2,"0")}`;
+ const parsed=new Date(raw);
+ return Number.isNaN(parsed.getTime())?"":localISODate(parsed);
+}
+function dateIsInRange(iso,from,to){
+ return Boolean(iso)&&(!from||iso>=from)&&(!to||iso<=to);
+}
 function renderRows(){
  const q=$("search").value.toLowerCase(), filter=$("status").value;
  const from=$("dateFrom").value, to=$("dateTo").value;
  const rows=allSales.filter(s=>{
   const hay=[s.customer,s.saleID,s.phoneNumber,...(s.products||[])].join(" ").toLowerCase();
-  const d=saleDate(s);
-  const iso=d?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`:"";
-  const dateMatch=(!from||(iso&&iso>=from))&&(!to||(iso&&iso<=to));
-  return hay.includes(q)&&dateMatch&&(filter==="all"||(filter==="hold"&&Number(s.onHold)>0)||(filter==="paid"&&Number(s.onHold)<=0));
+  const saleISO=dateValueToISO(s.saleDate)||dateValueToISO(saleDate(s));
+  const saleDateMatch=dateIsInRange(saleISO,from,to);
+  const paymentDateMatch=(s.payments||[]).some(p=>dateIsInRange(dateValueToISO(p.date),from,to));
+  const dateMatch=(!from&&!to)||saleDateMatch||paymentDateMatch;
+  return hay.includes(q)&&dateMatch&&(filter==="all"||(filter==="hold"&&isDelivered(s)&&Number(s.onHold)>0)||(filter==="paid"&&isDelivered(s)&&Number(s.onHold)<=0)||(filter==="pending"&&!isDelivered(s)));
  });
- $("resultCount").textContent=`Showing ${rows.length} of ${allSales.length} sales`;
+ const dateCaption=from&&to?(from===to?`on ${formatSaleDate(new Date(from+"T00:00:00"))}`:`from ${formatSaleDate(new Date(from+"T00:00:00"))} to ${formatSaleDate(new Date(to+"T00:00:00"))}`):(from?`from ${formatSaleDate(new Date(from+"T00:00:00"))}`:(to?`up to ${formatSaleDate(new Date(to+"T00:00:00"))}`:"across all dates"));
+ $("resultCount").textContent=`Showing ${rows.length} sales with a sale or payment in range · ${dateCaption}`;
  if(!rows.length){$("salesBody").innerHTML='<tr><td colspan="8" class="empty">No matching sales found.</td></tr>';return;}
  $("salesBody").innerHTML=rows.map((s,i)=>{
-  const products=esc(productLines(s.products))||"—", payments=s.payments||[], isHold=Number(s.onHold)>0;
+  const products=esc(productLines(s.products))||"—", payments=s.payments||[], isHold=Number(s.onHold)>0, delivered=isDelivered(s);
   const invoiceUrl=invoiceUrlFor(s);
   const hasRealInvoice = Boolean(s.invoiceUrl || s.invoiceURL || s.invoice || s.invoiceLink);
   const invoiceAction=invoiceUrl ? `<button class="invoice-link" type="button" data-invoice="${esc(invoiceUrl)}">${hasRealInvoice ? "View invoice" : "Demo invoice"}</button>` : "";
   const phone = s.phoneNumber
     ? (showPhoneNumbers ? String(s.phoneNumber) : maskPhone(s.phoneNumber))
     : "No phone number";
-  const details=payments.length?payments.map(p=>`<div class="payment"><span>${esc(p.date||"")}</span><b>${money(p.paid)}</b><span>${esc(p.description||"")}</span></div>`).join(""):"<span>No payment entries</span>";
+  const visiblePayments=(!from&&!to)?payments:payments.filter(p=>dateIsInRange(dateValueToISO(p.date),from,to));
+  const details=visiblePayments.length?visiblePayments.map(p=>`<div class="payment"><span>${esc(p.date||"")}</span><b>${money(p.paid)}</b><span>${esc(p.description||"")}</span></div>`).join(""):((!from&&!to)?"<span>No payment entries</span>":"<span>No payments in this date range</span>");
   const dateLabel=formatSaleDate(saleDate(s));
-  return `<tr><td><span class="customer">${esc(s.customer||"Unnamed customer")}</span><span class="saleid">${esc(s.saleID||"")} · ${esc(phone)}</span>${invoiceAction}<button class="invoice-link" type="button" data-edit="${esc(s.saleID||"")}">Edit sale</button></td><td>${esc(dateLabel)}</td><td class="product-cell">${products}</td><td class="money">${money(s.amount)}</td><td class="money paid">${money(s.totalPaid)}</td><td class="money hold">${money(s.onHold)}</td><td><span class="badge ${isHold?"pending":""}">${isHold?"Balance due":"Settled"}</span></td><td><button class="btn" style="padding:6px 9px;font-size:11px" data-detail="${i}">${payments.length} entries⌄</button></td></tr><tr class="details" id="detail-${i}" hidden><td colspan="8">${details}</td></tr>`;
+  const saleDateInRange=(!from&&!to)||dateIsInRange(dateValueToISO(s.saleDate)||dateValueToISO(saleDate(s)),from,to);
+  const dateContext=saleDateInRange?"":'<div class="muted" style="font-size:10px;margin-top:4px">Payment received in selected period</div>';
+  const deliveryLabel=delivered?"Delivered":"Pending delivery";
+  const paymentLabel=delivered?(isHold?"Balance due":"Settled"):"Advance / not yet delivered";
+  return `<tr><td><span class="customer">${esc(s.customer||"Unnamed customer")}</span><span class="saleid">${esc(s.saleID||"")} · ${esc(phone)}</span>${invoiceAction}<button class="invoice-link" type="button" data-edit="${esc(s.saleID||"")}">Edit sale</button></td><td>${esc(dateLabel)}${dateContext}</td><td class="product-cell">${products}</td><td class="money">${money(s.amount)}</td><td class="money paid">${money(s.totalPaid)}</td><td class="money hold">${money(s.onHold)}</td><td><span class="badge ${delivered?(isHold?"pending":""):"pending"}">${deliveryLabel}</span><div class="muted" style="font-size:10px;margin-top:5px">${paymentLabel}</div></td><td><button class="btn" style="padding:6px 9px;font-size:11px" data-detail="${i}">${visiblePayments.length} ${visiblePayments.length===1?"entry":"entries"}⌄</button></td></tr><tr class="details" id="detail-${i}" hidden><td colspan="8">${details}</td></tr>`;
  }).join("");
  $("salesBody").querySelectorAll("[data-invoice]").forEach(btn=>btn.addEventListener("click",()=>{ $("invoiceImage").src=btn.dataset.invoice; $("invoiceModal").classList.add("open"); }));
  $("salesBody").querySelectorAll("[data-edit]").forEach(btn=>btn.addEventListener("click",async()=>{
@@ -431,13 +478,23 @@ function openSaleForm(sale=null){
  $("fDiscount").value = sale?.discount ?? 0;
  updateNetPreview();
  $("fPaid").value = sale?.totalPaid ?? 0;
+ $("fPaidLabel").firstChild.textContent = sale ? "Total paid so far (₹)" : "Initial payment (₹)";
+ $("fDeliveryStatus").value = sale?.deliveryStatus || "Delivered";
+ $("fDeliveredDate").value = sale?.deliveredDate || "";
+ $("fDeliveredDate").disabled = $("fDeliveryStatus").value !== "Delivered";
+ $("fDeliveryStatus").onchange = () => {
+  const delivered = $("fDeliveryStatus").value === "Delivered";
+  $("fDeliveredDate").disabled = !delivered;
+  if(delivered && !$("fDeliveredDate").value) $("fDeliveredDate").value = new Date().toISOString().slice(0,10);
+  if(!delivered) $("fDeliveredDate").value = "";
+ };
  $("fPaymentNote").value = "";
  $("fInvoice").value = sale?.invoiceUrl || "";
  $("fInvoiceFile").value = "";
  $("fInvoiceHint").textContent = sale?.invoiceUrl
    ? "An invoice is already attached. Choose a new file to replace it."
    : "Optional · JPG, PNG, WEBP or PDF · Max 8 MB. Files are saved to Google Drive automatically.";
- $("saleFormMessage").textContent = sale ? "Editing an existing sale. Existing payment history will be retained." : "Sale ID must be unique. Use your existing SMMYYDD + daily sequence format.";
+ $("saleFormMessage").textContent = sale ? "Edit this order without changing its Sale ID. New money received is added to payment history." : "For an advance booking, choose Pending delivery. Keep this Sale ID when the customer later collects the product.";
  $("saveSale").textContent = sale ? "Update sale" : "Save sale";
  $("saleModal").classList.add("open");
 }
@@ -468,7 +525,7 @@ $("saveSale").addEventListener("click",async()=>{
  }
  if(invoiceFile && invoiceFile.size>8*1024*1024){$("saleFormMessage").textContent="Invoice must be smaller than 8 MB.";return;}
  if(invoiceFile && !["image/jpeg","image/png","image/webp","application/pdf"].includes(invoiceFile.type)){$("saleFormMessage").textContent="Only JPG, PNG, WEBP and PDF files are supported.";return;}
- const payload={action:editingSaleId?"updateSale":"createSale",saleID,customer,phoneNumber,products,amount:grossAmount,discount,totalPaid,invoiceUrl,paymentDescription:$("fPaymentNote").value.trim()};
+ const payload={action:editingSaleId?"updateSale":"createSale",saleID,customer,phoneNumber,products,amount:grossAmount,discount,totalPaid,invoiceUrl,paymentDescription:$("fPaymentNote").value.trim(),deliveryStatus:$("fDeliveryStatus").value,deliveredDate:$("fDeliveredDate").value};
  $("saveSale").disabled=true;$("saleFormMessage").textContent="Sending to Google Sheets…";
  try{
   if(invoiceFile){payload.invoiceDataUrl=await fileAsDataUrl(invoiceFile);payload.invoiceFileName=invoiceFile.name;}
@@ -483,7 +540,30 @@ $("saveSale").addEventListener("click",async()=>{
 
 $("closeInvoice").addEventListener("click",()=>{$("invoiceModal").classList.remove("open");$("invoiceImage").src="";});
 $("invoiceModal").addEventListener("click",e=>{if(e.target===$("invoiceModal")){$("invoiceModal").classList.remove("open");$("invoiceImage").src="";}});
-$("refresh").addEventListener("click",load);$("search").addEventListener("input",renderRows);$("status").addEventListener("change",renderRows);$("dateFrom").addEventListener("change",()=>{updateOutstandingRange();renderRows();});$("dateTo").addEventListener("change",()=>{updateOutstandingRange();renderRows();});$("clearDateRange").addEventListener("click",()=>{$("dateFrom").value="";$("dateTo").value="";updateOutstandingRange();renderRows();});load();
+$("refresh").addEventListener("click",load);$("search").addEventListener("input",renderRows);$("status").addEventListener("change",renderRows);function localISODate(date=new Date()){
+ const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");
+ return `${y}-${m}-${d}`;
+}
+function applyDateRange(from,to){
+ $("dateFrom").value=from;
+ $("dateTo").value=to;
+ updateOutstandingRange();
+ renderRows();
+}
+$("dateFrom").addEventListener("change",()=>{
+ if($("dateFrom").value && $("dateTo").value && $("dateFrom").value>$("dateTo").value) $("dateTo").value=$("dateFrom").value;
+ updateOutstandingRange();renderRows();
+});
+$("dateTo").addEventListener("change",()=>{
+ if($("dateFrom").value && $("dateTo").value && $("dateTo").value<$("dateFrom").value) $("dateFrom").value=$("dateTo").value;
+ updateOutstandingRange();renderRows();
+});
+$("todayDateRange").addEventListener("click",()=>{const today=localISODate();applyDateRange(today,today);});
+$("clearDateRange").addEventListener("click",()=>applyDateRange("",""));
+const today=localISODate();
+$("dateFrom").value=today;
+$("dateTo").value=today;
+load();
 ["activityYear","activityMode","activityMonth"].forEach(id=>$(id).addEventListener("change",drawActivity));
 </script>
 </body></html>
