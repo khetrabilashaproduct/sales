@@ -1,5 +1,6 @@
 
 
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -386,7 +387,13 @@ function renderRows(){
   const paymentLabel=delivered?(isHold?"Balance due":"Settled"):"Advance / not yet delivered";
   return `<tr><td><span class="customer">${esc(s.customer||"Unnamed customer")}</span><span class="saleid">${esc(s.saleID||"")} · ${esc(phone)}</span>${invoiceAction}<button class="invoice-link" type="button" data-edit="${esc(s.saleID||"")}">Edit sale</button></td><td>${esc(dateLabel)}${dateContext}</td><td class="product-cell">${products}</td><td class="money">${money(s.amount)}</td><td class="money paid">${money(s.totalPaid)}</td><td class="money hold">${money(s.onHold)}</td><td><span class="badge ${delivered?(isHold?"pending":""):"pending"}">${deliveryLabel}</span><div class="muted" style="font-size:10px;margin-top:5px">${paymentLabel}</div></td><td><button class="btn" style="padding:6px 9px;font-size:11px" data-detail="${i}">${visiblePayments.length} ${visiblePayments.length===1?"entry":"entries"}⌄</button></td></tr><tr class="details" id="detail-${i}" hidden><td colspan="8">${details}</td></tr>`;
  }).join("");
- $("salesBody").querySelectorAll("[data-invoice]").forEach(btn=>btn.addEventListener("click",()=>{ $("invoiceImage").src=btn.dataset.invoice; $("invoiceModal").classList.add("open"); }));
+ $("salesBody").querySelectorAll("[data-invoice]").forEach(btn=>btn.addEventListener("click",()=>{
+  const url=String(btn.dataset.invoice||"").trim();
+  if(!url) return;
+  // Invoice fields may contain Google Photos/Drive sharing pages or PDF links,
+  // not direct image URLs. Open the share link instead of assigning it to <img>.
+  window.open(url,"_blank","noopener,noreferrer");
+ }));
  $("salesBody").querySelectorAll("[data-edit]").forEach(btn=>btn.addEventListener("click",async()=>{
   if(!await requestSaleAccess("Edit sale")) return;
   const sale=allSales.find(x=>String(x.saleID)===btn.dataset.edit);
